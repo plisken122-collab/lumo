@@ -231,6 +231,11 @@ function zeichneTrichter(summe) {
   if ((summe.a_name_frage || 0) > 0) {
     html += `<div class="quote">✍️ Nach Namen gefragt (beim Chat-Start, ab v20): ${nf.format(summe.a_name_frage || 0)}</div>`;
   }
+  /* App: Willkommen beim ersten Start (ab v21) */
+  if ((summe.a_willk || 0) > 0) {
+    html += `<div class="quote">👋 Willkommen gezeigt (ab v21): ${nf.format(summe.a_willk || 0)} → ` +
+      `einladen ${nf.format(summe.a_willk_einl || 0)} · Dolmetscher ${nf.format(summe.a_willk_dolm || 0)} · später ${nf.format(summe.a_willk_spaeter || 0)}</div>`;
+  }
   /* A/B-Test der Startseiten-Botschaft (ab 28.11.) */
   if ((summe["ab:a:besuch"] || 0) + (summe["ab:b:besuch"] || 0) > 0) {
     const zeile = (v, name) => {

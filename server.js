@@ -789,6 +789,8 @@ app.post("/api/stripe", async (req, res) => {
    auf? Je Geraet und Tag hoechstens einmal - nur "ist passiert", keine
    Inhalte, keine Kennung in der Datenbank. */
 const SCHRITTE = ["a_start", "a_ohne_name", "a_name", "a_name_frage", "a_chat", "a_dolmetsch", "a_foto", "a_text",
+  /* Willkommen beim ersten Start (ab v21): gezeigt / Einladen / Dolmetscher / Spaeter */
+  "a_willk", "a_willk_einl", "a_willk_dolm", "a_willk_spaeter",
   "a_kurz", "a_mittel", "a_lang"];
 const ZAEHLBAR = new Set(["besuch", "eingetreten", "nachricht", "einladung", "ueber_link", "uebersetzt",
   "app_start", "dolmetsch", "foto", "text", "pdf", "hilfe_person", ...SCHRITTE,

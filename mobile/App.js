@@ -109,6 +109,13 @@ const TEXTE = {
     nameFrage: "Wie heißt du?",
     nameFrageText: "So sehen dich die anderen im Chat.",
     weiterKnopf: "Weiter",
+    willkTitel: "Mit wem möchtest du sprechen?",
+    willkText: "Diralo übersetzt zwischen zwei Menschen. Lade gleich deine Person ein – sie bekommt einen Link und schreibt in ihrer Sprache.",
+    willkFamilie: "👨‍👩‍👧 Familie oder Partner",
+    willkArbeit: "💼 Kollegen oder Chef",
+    willkNachbarn: "🏠 Nachbarn, Vermieter, Freunde",
+    willkVorOrt: "🎙️ Jemand steht gerade vor mir",
+    willkSpaeter: "Später",
     anrufSprache: "📞 Sprachanruf",
     anrufVideo: "🎥 Videoanruf",
     anrufKommt: "ruft dich an …",
@@ -339,6 +346,13 @@ const TEXTE = {
     nameFrage: "Como se chama?",
     nameFrageText: "É assim que os outros o veem no chat.",
     weiterKnopf: "Continuar",
+    willkTitel: "Com quem queres falar?",
+    willkText: "O Diralo traduz entre duas pessoas. Convida já a tua pessoa – ela recebe um link e escreve na língua dela.",
+    willkFamilie: "👨‍👩‍👧 Família ou parceiro(a)",
+    willkArbeit: "💼 Colegas ou chefe",
+    willkNachbarn: "🏠 Vizinhos, senhorio, amigos",
+    willkVorOrt: "🎙️ Alguém está aqui à minha frente",
+    willkSpaeter: "Mais tarde",
     anrufSprache: "📞 Chamada de voz",
     anrufVideo: "🎥 Videochamada",
     anrufKommt: "está a ligar …",
@@ -569,6 +583,13 @@ const TEXTE = {
     nameFrage: "What's your name?",
     nameFrageText: "This is how others see you in the chat.",
     weiterKnopf: "Continue",
+    willkTitel: "Who do you want to talk to?",
+    willkText: "Diralo translates between two people. Invite your person now – they get a link and write in their own language.",
+    willkFamilie: "👨‍👩‍👧 Family or partner",
+    willkArbeit: "💼 Colleagues or boss",
+    willkNachbarn: "🏠 Neighbours, landlord, friends",
+    willkVorOrt: "🎙️ Someone is right here with me",
+    willkSpaeter: "Later",
     anrufSprache: "📞 Voice call",
     anrufVideo: "🎥 Video call",
     anrufKommt: "is calling …",
@@ -799,6 +820,13 @@ const TEXTE = {
     nameFrage: "¿Cómo te llamas?",
     nameFrageText: "Así te verán los demás en el chat.",
     weiterKnopf: "Continuar",
+    willkTitel: "¿Con quién quieres hablar?",
+    willkText: "Diralo traduce entre dos personas. Invita ya a tu persona: recibe un enlace y escribe en su idioma.",
+    willkFamilie: "👨‍👩‍👧 Familia o pareja",
+    willkArbeit: "💼 Compañeros o jefe",
+    willkNachbarn: "🏠 Vecinos, casero, amigos",
+    willkVorOrt: "🎙️ Alguien está aquí conmigo",
+    willkSpaeter: "Más tarde",
     anrufSprache: "📞 Llamada de voz",
     anrufVideo: "🎥 Videollamada",
     anrufKommt: "te está llamando …",
@@ -1029,6 +1057,13 @@ const TEXTE = {
     nameFrage: "Comment t'appelles-tu ?",
     nameFrageText: "C'est ainsi que les autres te verront dans le chat.",
     weiterKnopf: "Continuer",
+    willkTitel: "Avec qui veux-tu parler ?",
+    willkText: "Diralo traduit entre deux personnes. Invite ta personne maintenant : elle reçoit un lien et écrit dans sa langue.",
+    willkFamilie: "👨‍👩‍👧 Famille ou partenaire",
+    willkArbeit: "💼 Collègues ou patron",
+    willkNachbarn: "🏠 Voisins, propriétaire, amis",
+    willkVorOrt: "🎙️ Quelqu'un est là, devant moi",
+    willkSpaeter: "Plus tard",
     anrufSprache: "📞 Appel vocal",
     anrufVideo: "🎥 Appel vidéo",
     anrufKommt: "t'appelle …",
@@ -1259,6 +1294,13 @@ const TEXTE = {
     nameFrage: "Come ti chiami?",
     nameFrageText: "Così ti vedranno gli altri nella chat.",
     weiterKnopf: "Continua",
+    willkTitel: "Con chi vuoi parlare?",
+    willkText: "Diralo traduce tra due persone. Invita subito la tua persona: riceve un link e scrive nella sua lingua.",
+    willkFamilie: "👨‍👩‍👧 Famiglia o partner",
+    willkArbeit: "💼 Colleghi o capo",
+    willkNachbarn: "🏠 Vicini, padrone di casa, amici",
+    willkVorOrt: "🎙️ C'è qualcuno qui con me",
+    willkSpaeter: "Più tardi",
     anrufSprache: "📞 Chiamata vocale",
     anrufVideo: "🎥 Videochiamata",
     anrufKommt: "ti sta chiamando …",
@@ -1489,6 +1531,13 @@ const TEXTE = {
     nameFrage: "お名前は？",
     nameFrageText: "チャットで相手に表示される名前です。",
     weiterKnopf: "次へ",
+    willkTitel: "誰と話したいですか？",
+    willkText: "Diraloは2人の間で翻訳します。今すぐ相手を招待しましょう。相手はリンクを受け取り、自分の言語で書けます。",
+    willkFamilie: "👨‍👩‍👧 家族・パートナー",
+    willkArbeit: "💼 同僚・上司",
+    willkNachbarn: "🏠 近所の人・大家さん・友達",
+    willkVorOrt: "🎙️ 目の前に相手がいる",
+    willkSpaeter: "あとで",
     anrufSprache: "📞 音声通話",
     anrufVideo: "🎥 ビデオ通話",
     anrufKommt: "から着信中…",
@@ -1719,6 +1768,13 @@ const TEXTE = {
     nameFrage: "आपका नाम क्या है?",
     nameFrageText: "चैट में दूसरे आपको इसी नाम से देखेंगे।",
     weiterKnopf: "आगे",
+    willkTitel: "आप किससे बात करना चाहते हैं?",
+    willkText: "Diralo दो लोगों के बीच अनुवाद करता है। अभी अपने साथी को बुलाएँ – उन्हें एक लिंक मिलेगा और वे अपनी भाषा में लिखेंगे।",
+    willkFamilie: "👨‍👩‍👧 परिवार या जीवनसाथी",
+    willkArbeit: "💼 सहकर्मी या बॉस",
+    willkNachbarn: "🏠 पड़ोसी, मकान मालिक, दोस्त",
+    willkVorOrt: "🎙️ कोई अभी मेरे सामने है",
+    willkSpaeter: "बाद में",
     anrufSprache: "📞 वॉइस कॉल",
     anrufVideo: "🎥 वीडियो कॉल",
     anrufKommt: "कॉल कर रहे हैं …",
@@ -1949,6 +2005,13 @@ const TEXTE = {
     nameFrage: "آپ کا نام کیا ہے؟",
     nameFrageText: "چیٹ میں دوسرے آپ کو اسی نام سے دیکھیں گے۔",
     weiterKnopf: "آگے",
+    willkTitel: "آپ کس سے بات کرنا چاہتے ہیں؟",
+    willkText: "Diralo دو لوگوں کے درمیان ترجمہ کرتا ہے۔ ابھی اپنے ساتھی کو دعوت دیں – انہیں ایک لنک ملے گا اور وہ اپنی زبان میں لکھیں گے۔",
+    willkFamilie: "👨‍👩‍👧 خاندان یا شریکِ حیات",
+    willkArbeit: "💼 ساتھی یا باس",
+    willkNachbarn: "🏠 پڑوسی، مالک مکان، دوست",
+    willkVorOrt: "🎙️ کوئی ابھی میرے سامنے ہے",
+    willkSpaeter: "بعد میں",
     anrufSprache: "📞 وائس کال",
     anrufVideo: "🎥 ویڈیو کال",
     anrufKommt: "کال کر رہے ہیں …",
@@ -2179,6 +2242,13 @@ const TEXTE = {
     nameFrage: "আপনার নাম কী?",
     nameFrageText: "চ্যাটে অন্যরা আপনাকে এই নামে দেখবে।",
     weiterKnopf: "এগিয়ে যান",
+    willkTitel: "আপনি কার সাথে কথা বলতে চান?",
+    willkText: "Diralo দুজন মানুষের মধ্যে অনুবাদ করে। এখনই আপনার মানুষটিকে আমন্ত্রণ জানান – তিনি একটি লিঙ্ক পাবেন এবং নিজের ভাষায় লিখবেন।",
+    willkFamilie: "👨‍👩‍👧 পরিবার বা সঙ্গী",
+    willkArbeit: "💼 সহকর্মী বা বস",
+    willkNachbarn: "🏠 প্রতিবেশী, বাড়িওয়ালা, বন্ধু",
+    willkVorOrt: "🎙️ কেউ এখন আমার সামনে আছে",
+    willkSpaeter: "পরে",
     anrufSprache: "📞 ভয়েস কল",
     anrufVideo: "🎥 ভিডিও কল",
     anrufKommt: "কল করছেন …",
@@ -2409,6 +2479,13 @@ const TEXTE = {
     nameFrage: "ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?",
     nameFrageText: "ਚੈਟ ਵਿੱਚ ਦੂਜੇ ਤੁਹਾਨੂੰ ਇਸੇ ਨਾਮ ਨਾਲ ਦੇਖਣਗੇ।",
     weiterKnopf: "ਅੱਗੇ",
+    willkTitel: "ਤੁਸੀਂ ਕਿਸ ਨਾਲ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
+    willkText: "Diralo ਦੋ ਲੋਕਾਂ ਵਿਚਕਾਰ ਅਨੁਵਾਦ ਕਰਦਾ ਹੈ। ਹੁਣੇ ਆਪਣੇ ਸਾਥੀ ਨੂੰ ਸੱਦਾ ਦਿਓ – ਉਹਨਾਂ ਨੂੰ ਇੱਕ ਲਿੰਕ ਮਿਲੇਗਾ ਅਤੇ ਉਹ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਲਿਖਣਗੇ।",
+    willkFamilie: "👨‍👩‍👧 ਪਰਿਵਾਰ ਜਾਂ ਜੀਵਨ ਸਾਥੀ",
+    willkArbeit: "💼 ਸਾਥੀ ਕਰਮਚਾਰੀ ਜਾਂ ਬੌਸ",
+    willkNachbarn: "🏠 ਗੁਆਂਢੀ, ਮਕਾਨ ਮਾਲਕ, ਦੋਸਤ",
+    willkVorOrt: "🎙️ ਕੋਈ ਹੁਣੇ ਮੇਰੇ ਸਾਹਮਣੇ ਹੈ",
+    willkSpaeter: "ਬਾਅਦ ਵਿੱਚ",
     anrufSprache: "📞 ਵੌਇਸ ਕਾਲ",
     anrufVideo: "🎥 ਵੀਡੀਓ ਕਾਲ",
     anrufKommt: "ਕਾਲ ਕਰ ਰਹੇ ਹਨ …",
@@ -2639,6 +2716,13 @@ const TEXTE = {
     nameFrage: "तपाईंको नाम के हो?",
     nameFrageText: "च्याटमा अरूले तपाईंलाई यही नामले देख्छन्।",
     weiterKnopf: "अगाडि",
+    willkTitel: "तपाईं कोसँग कुरा गर्न चाहनुहुन्छ?",
+    willkText: "Diralo ले दुई व्यक्तिबीच अनुवाद गर्छ। अहिले नै आफ्नो व्यक्तिलाई निम्त्याउनुहोस् – उहाँले लिङ्क पाउनुहुन्छ र आफ्नै भाषामा लेख्नुहुन्छ।",
+    willkFamilie: "👨‍👩‍👧 परिवार वा जीवनसाथी",
+    willkArbeit: "💼 सहकर्मी वा हाकिम",
+    willkNachbarn: "🏠 छिमेकी, घरबेटी, साथी",
+    willkVorOrt: "🎙️ कोही अहिले मेरो अगाडि हुनुहुन्छ",
+    willkSpaeter: "पछि",
     anrufSprache: "📞 भ्वाइस कल",
     anrufVideo: "🎥 भिडियो कल",
     anrufKommt: "कल गर्दै हुनुहुन्छ …",
@@ -3465,6 +3549,38 @@ function Home({ name, setName, lang, setLang, device, unten, onStart, onGruppe, 
     setNameFrage(null);
     setName(n);
   };
+  /* Erster Start: gleich fragen, mit wem man sprechen will. Bis v20 kam
+     nur jeder Vierte von alleine auf "Neuer Chat" - allein nuetzt Diralo
+     nichts, und nach 7 Tagen war fast keiner mehr da. Wer ueber einen
+     Einladungs-Link kommt oder schon Chats hat, sieht das nicht. */
+  const [willk, setWillk] = useState(false);
+  useEffect(() => {
+    if (!device || vorCode) return;
+    let weg = false;
+    (async () => {
+      const v = await AsyncStorage.getItem("diralo_willkommen").catch(() => "1");
+      if (v || weg) return;
+      const liste = await chatsLaden();
+      if (weg) return;
+      if (liste.length === 0) { setWillk(true); schritt("a_willk", device); }
+      else AsyncStorage.setItem("diralo_willkommen", "1").catch(() => {});
+    })();
+    return () => { weg = true; };
+  }, [device, vorCode]);
+  useEffect(() => { if (vorCode) setWillk(false); }, [vorCode]);
+  const willkWahl = (was) => {
+    setWillk(false);
+    AsyncStorage.setItem("diralo_willkommen", "1").catch(() => {});
+    if (was === "einl") {
+      schritt("a_willk_einl", device);
+      /* Erst das Fenster schliessen lassen, dann ggf. Namensfrage. */
+      setTimeout(() => { if (mitName("start")) onStart(); }, 350);
+    } else if (was === "dolm") {
+      schritt("a_willk_dolm", device);
+      onHilfe("dolmetsch");
+    } else schritt("a_willk_spaeter", device);
+  };
+
   /* Einmaliger Tipp: Diralo steht im Teilen-Menue anderer Apps. */
   const [tippTeilen, setTippTeilen] = useState(false);
   useEffect(() => {
@@ -3609,6 +3725,27 @@ function Home({ name, setName, lang, setLang, device, unten, onStart, onGruppe, 
           <Pressable onPress={tippWeg} hitSlop={8}><Text style={[s.vorschauKnopf, { textAlign: "right" }]}>{t("tippOk")}</Text></Pressable>
         </View>
       )}
+
+      <Modal visible={willk} transparent animationType="slide" onRequestClose={() => willkWahl("spaeter")}>
+        <Pressable style={s.modalHinten} onPress={() => willkWahl("spaeter")} />
+        <View style={[s.modalBox, { maxHeight: "85%", paddingBottom: 16 + unten }]}>
+          <Text style={[s.modalTitel, { fontSize: 19 }]}>{t("willkTitel")}</Text>
+          <Text style={[s.leerText, { textAlign: "left", paddingHorizontal: 20, marginBottom: 6 }]}>{t("willkText")}</Text>
+          {["willkFamilie", "willkArbeit", "willkNachbarn"].map((k) => (
+            <Pressable key={k} style={s.sprachZeile} onPress={() => willkWahl("einl")}>
+              <Text style={[s.sprachZeileTxt, { fontWeight: "700" }]}>{t(k)}</Text>
+              <Text style={[s.sprachZeileTxt, { color: FARBE.navy }]}>›</Text>
+            </Pressable>
+          ))}
+          <Pressable style={s.sprachZeile} onPress={() => willkWahl("dolm")}>
+            <Text style={s.sprachZeileTxt}>{t("willkVorOrt")}</Text>
+            <Text style={[s.sprachZeileTxt, { color: FARBE.navy }]}>›</Text>
+          </Pressable>
+          <Pressable style={[s.sprachZeile, { borderBottomWidth: 0 }]} onPress={() => willkWahl("spaeter")}>
+            <Text style={[s.sprachZeileTxt, { color: FARBE.grau }]}>{t("willkSpaeter")}</Text>
+          </Pressable>
+        </View>
+      </Modal>
 
       <Modal visible={Boolean(nameFrage)} transparent animationType="fade" onRequestClose={() => setNameFrage(null)}>
         <Pressable style={s.modalHinten} onPress={() => setNameFrage(null)} />
