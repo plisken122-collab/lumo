@@ -42,6 +42,7 @@ import {
    die Abstaende kommen deshalb von hier, auf beiden Systemen. */
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getAnalytics, logEvent, setConsent, setAnalyticsCollectionEnabled } from "@react-native-firebase/analytics";
 import { io } from "socket.io-client";
 
 /* ------------------------------------------------------------------ */
@@ -227,6 +228,11 @@ const TEXTE = {
     dolmText: "Sprecht mit einem Handy: Jeder spricht in seiner Sprache, Diralo übersetzt und liest laut vor.",
     dolmStart: "🎙 Dolmetscher starten",
     gratisAus: "Die kostenlosen Übersetzungen für heute sind aufgebraucht. Mit Plus geht es unbegrenzt weiter – oder morgen wieder gratis.",
+    messenTitel: "Darf Diralo messen, welche Werbung hilft?",
+    messenText: "Dann sieht Google anonym, ob jemand über eine Anzeige kam und z. B. ein Gespräch begonnen hat. Es werden keine Nachrichten oder Inhalte übertragen. Du kannst das unten auf der Startseite jederzeit ändern.",
+    messenJa: "Ja, erlauben",
+    messenNein: "Nein",
+    messenAendern: "Werbe-Messung ändern",
     limitHeute: "Für heute aufgebraucht",
     limitWieder: "In {h} Std. wieder gratis – oder jetzt sofort weiter:",
     probeGratis: "{n} Tage gratis",
@@ -469,6 +475,11 @@ const TEXTE = {
     dolmText: "Falem com um só telemóvel: cada um fala na sua língua, o Diralo traduz e lê em voz alta.",
     dolmStart: "🎙 Iniciar intérprete",
     gratisAus: "As traduções gratuitas de hoje acabaram. Com o Plus continua sem limites – ou amanhã volta a ser grátis.",
+    messenTitel: "O Diralo pode medir que publicidade ajuda?",
+    messenText: "Assim a Google vê de forma anónima se alguém veio de um anúncio e, por exemplo, começou uma conversa. Nenhuma mensagem ou conteúdo é enviado. Podes mudar isto a qualquer momento no fundo do ecrã inicial.",
+    messenJa: "Sim, permitir",
+    messenNein: "Não",
+    messenAendern: "Alterar medição de publicidade",
     limitHeute: "Esgotado por hoje",
     limitWieder: "Grátis de novo daqui a {h} h – ou continue já:",
     probeGratis: "{n} dias grátis",
@@ -711,6 +722,11 @@ const TEXTE = {
     dolmText: "Talk with one phone: each person speaks their own language, Diralo translates and reads it aloud.",
     dolmStart: "🎙 Start interpreter",
     gratisAus: "Today's free translations are used up. Continue without limits with Plus – or free again tomorrow.",
+    messenTitel: "May Diralo measure which ads help?",
+    messenText: "Google then sees anonymously whether someone came from an ad and, for example, started a conversation. No messages or content are sent. You can change this anytime at the bottom of the home screen.",
+    messenJa: "Yes, allow",
+    messenNein: "No",
+    messenAendern: "Change ad measurement",
     limitHeute: "Used up for today",
     limitWieder: "Free again in {h} h – or keep going right now:",
     probeGratis: "{n} days free",
@@ -953,6 +969,11 @@ const TEXTE = {
     dolmText: "Hablad con un solo móvil: cada uno habla su idioma, Diralo traduce y lo lee en voz alta.",
     dolmStart: "🎙 Iniciar intérprete",
     gratisAus: "Las traducciones gratis de hoy se han agotado. Con Plus sigues sin límites, o mañana de nuevo gratis.",
+    messenTitel: "¿Puede Diralo medir qué publicidad ayuda?",
+    messenText: "Así Google ve de forma anónima si alguien llegó por un anuncio y, por ejemplo, empezó una conversación. No se envían mensajes ni contenidos. Puedes cambiarlo cuando quieras abajo en la pantalla de inicio.",
+    messenJa: "Sí, permitir",
+    messenNein: "No",
+    messenAendern: "Cambiar medición de anuncios",
     limitHeute: "Agotado por hoy",
     limitWieder: "Gratis de nuevo en {h} h, o sigue ahora mismo:",
     probeGratis: "{n} días gratis",
@@ -1195,6 +1216,11 @@ const TEXTE = {
     dolmText: "Parlez avec un seul téléphone : chacun parle sa langue, Diralo traduit et lit à voix haute.",
     dolmStart: "🎙 Lancer l'interprète",
     gratisAus: "Les traductions gratuites d'aujourd'hui sont épuisées. Continue sans limite avec Plus – ou gratuitement demain.",
+    messenTitel: "Diralo peut-il mesurer quelles pubs aident ?",
+    messenText: "Google voit alors de façon anonyme si quelqu'un est venu par une annonce et a, par exemple, commencé une conversation. Aucun message ni contenu n'est transmis. Tu peux changer cela à tout moment en bas de l'écran d'accueil.",
+    messenJa: "Oui, autoriser",
+    messenNein: "Non",
+    messenAendern: "Modifier la mesure publicitaire",
     limitHeute: "Épuisé pour aujourd'hui",
     limitWieder: "De nouveau gratuit dans {h} h – ou continue tout de suite :",
     probeGratis: "{n} jours gratuits",
@@ -1437,6 +1463,11 @@ const TEXTE = {
     dolmText: "Parlate con un solo telefono: ognuno parla la sua lingua, Diralo traduce e legge ad alta voce.",
     dolmStart: "🎙 Avvia interprete",
     gratisAus: "Le traduzioni gratuite di oggi sono finite. Con Plus continui senza limiti, oppure di nuovo gratis domani.",
+    messenTitel: "Diralo può misurare quale pubblicità aiuta?",
+    messenText: "Così Google vede in modo anonimo se qualcuno è arrivato da un annuncio e, per esempio, ha iniziato una conversazione. Nessun messaggio o contenuto viene inviato. Puoi cambiarlo quando vuoi in fondo alla schermata iniziale.",
+    messenJa: "Sì, consenti",
+    messenNein: "No",
+    messenAendern: "Modifica misurazione pubblicità",
     limitHeute: "Esaurito per oggi",
     limitWieder: "Di nuovo gratis tra {h} ore, oppure continua subito:",
     probeGratis: "{n} giorni gratis",
@@ -1679,6 +1710,11 @@ const TEXTE = {
     dolmText: "1台のスマホで会話：それぞれ自分の言葉で話すと、Diraloが翻訳して読み上げます。",
     dolmStart: "🎙 通訳を開始",
     gratisAus: "今日の無料翻訳は使い切りました。Plusなら無制限で続けられます。明日また無料で使えます。",
+    messenTitel: "どの広告が役立つかDiraloが測定してもよいですか？",
+    messenText: "Googleは、広告経由で来たか、会話を始めたかなどを匿名で確認します。メッセージや内容は送信されません。ホーム画面の下でいつでも変更できます。",
+    messenJa: "はい、許可する",
+    messenNein: "いいえ",
+    messenAendern: "広告測定を変更",
     limitHeute: "今日の分は使い切りました",
     limitWieder: "{h}時間後にまた無料 – または今すぐ続ける：",
     probeGratis: "{n}日間無料",
@@ -1921,6 +1957,11 @@ const TEXTE = {
     dolmText: "एक ही फ़ोन से बात करें: हर कोई अपनी भाषा में बोले, Diralo अनुवाद करके पढ़कर सुनाता है।",
     dolmStart: "🎙 दुभाषिया शुरू करें",
     gratisAus: "आज के मुफ़्त अनुवाद खत्म हो गए। Plus के साथ बिना सीमा जारी रखें – या कल फिर मुफ़्त।",
+    messenTitel: "क्या Diralo माप सकता है कि कौन-सा विज्ञापन मदद करता है?",
+    messenText: "तब Google गुमनाम रूप से देखता है कि कोई विज्ञापन से आया और जैसे बातचीत शुरू की। कोई मैसेज या सामग्री नहीं भेजी जाती। होम स्क्रीन के नीचे आप इसे कभी भी बदल सकते हैं।",
+    messenJa: "हाँ, अनुमति दें",
+    messenNein: "नहीं",
+    messenAendern: "विज्ञापन माप बदलें",
     limitHeute: "आज का कोटा खत्म",
     limitWieder: "{h} घंटे में फिर मुफ़्त – या अभी जारी रखें:",
     probeGratis: "{n} दिन मुफ़्त",
@@ -2163,6 +2204,11 @@ const TEXTE = {
     dolmText: "ایک ہی فون سے بات کریں: ہر کوئی اپنی زبان میں بولے، Diralo ترجمہ کر کے پڑھ کر سناتا ہے۔",
     dolmStart: "🎙 ترجمان شروع کریں",
     gratisAus: "آج کے مفت ترجمے ختم ہو گئے۔ Plus کے ساتھ بغیر حد کے جاری رکھیں – یا کل پھر مفت۔",
+    messenTitel: "کیا Diralo ناپ سکتا ہے کہ کون سا اشتہار مدد کرتا ہے؟",
+    messenText: "پھر Google گمنام طور پر دیکھتا ہے کہ کوئی اشتہار سے آیا اور مثلاً بات چیت شروع کی۔ کوئی پیغام یا مواد نہیں بھیجا جاتا۔ ہوم اسکرین کے نیچے آپ اسے کسی بھی وقت بدل سکتے ہیں۔",
+    messenJa: "ہاں، اجازت دیں",
+    messenNein: "نہیں",
+    messenAendern: "اشتہاری پیمائش بدلیں",
     limitHeute: "آج کا کوٹہ ختم",
     limitWieder: "{h} گھنٹے میں پھر مفت – یا ابھی جاری رکھیں:",
     probeGratis: "{n} دن مفت",
@@ -2405,6 +2451,11 @@ const TEXTE = {
     dolmText: "একটি ফোনেই কথা বলুন: প্রত্যেকে নিজের ভাষায় বলুন, Diralo অনুবাদ করে পড়ে শোনায়।",
     dolmStart: "🎙 দোভাষী চালু করুন",
     gratisAus: "আজকের ফ্রি অনুবাদ শেষ। Plus দিয়ে সীমা ছাড়াই চালিয়ে যান – অথবা কাল আবার ফ্রি।",
+    messenTitel: "Diralo কি মাপতে পারে কোন বিজ্ঞাপন কাজে লাগে?",
+    messenText: "তখন Google বেনামে দেখে কেউ বিজ্ঞাপন থেকে এসেছে কি না এবং যেমন কথোপকথন শুরু করেছে কি না। কোনো মেসেজ বা কনটেন্ট পাঠানো হয় না। হোম স্ক্রিনের নিচে যেকোনো সময় এটি বদলাতে পারেন।",
+    messenJa: "হ্যাঁ, অনুমতি দিন",
+    messenNein: "না",
+    messenAendern: "বিজ্ঞাপন পরিমাপ বদলান",
     limitHeute: "আজকের কোটা শেষ",
     limitWieder: "{h} ঘণ্টা পরে আবার ফ্রি – অথবা এখনই চালিয়ে যান:",
     probeGratis: "{n} দিন ফ্রি",
@@ -2647,6 +2698,11 @@ const TEXTE = {
     dolmText: "ਇੱਕੋ ਫ਼ੋਨ ਨਾਲ ਗੱਲ ਕਰੋ: ਹਰ ਕੋਈ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਬੋਲੇ, Diralo ਅਨੁਵਾਦ ਕਰਕੇ ਪੜ੍ਹ ਕੇ ਸੁਣਾਉਂਦਾ ਹੈ।",
     dolmStart: "🎙 ਦੁਭਾਸ਼ੀਆ ਸ਼ੁਰੂ ਕਰੋ",
     gratisAus: "ਅੱਜ ਦੇ ਮੁਫ਼ਤ ਅਨੁਵਾਦ ਖਤਮ ਹੋ ਗਏ। Plus ਨਾਲ ਬਿਨਾਂ ਹੱਦ ਜਾਰੀ ਰੱਖੋ – ਜਾਂ ਕੱਲ੍ਹ ਫਿਰ ਮੁਫ਼ਤ।",
+    messenTitel: "ਕੀ Diralo ਮਾਪ ਸਕਦਾ ਹੈ ਕਿ ਕਿਹੜਾ ਇਸ਼ਤਿਹਾਰ ਮਦਦ ਕਰਦਾ ਹੈ?",
+    messenText: "ਫਿਰ Google ਗੁਮਨਾਮ ਤੌਰ ’ਤੇ ਦੇਖਦਾ ਹੈ ਕਿ ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਤੋਂ ਆਇਆ ਅਤੇ ਜਿਵੇਂ ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕੀਤੀ। ਕੋਈ ਸੁਨੇਹਾ ਜਾਂ ਸਮੱਗਰੀ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ। ਹੋਮ ਸਕ੍ਰੀਨ ਦੇ ਹੇਠਾਂ ਤੁਸੀਂ ਇਸਨੂੰ ਕਦੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹੋ।",
+    messenJa: "ਹਾਂ, ਇਜਾਜ਼ਤ ਦਿਓ",
+    messenNein: "ਨਹੀਂ",
+    messenAendern: "ਇਸ਼ਤਿਹਾਰ ਮਾਪ ਬਦਲੋ",
     limitHeute: "ਅੱਜ ਦਾ ਕੋਟਾ ਖਤਮ",
     limitWieder: "{h} ਘੰਟਿਆਂ ਵਿੱਚ ਫਿਰ ਮੁਫ਼ਤ – ਜਾਂ ਹੁਣੇ ਜਾਰੀ ਰੱਖੋ:",
     probeGratis: "{n} ਦਿਨ ਮੁਫ਼ਤ",
@@ -2889,6 +2945,11 @@ const TEXTE = {
     dolmText: "एउटै फोनबाट कुरा गर्नुहोस्: सबैले आफ्नै भाषामा बोल्नुहोस्, Diralo अनुवाद गरेर पढेर सुनाउँछ।",
     dolmStart: "🎙 दोभाषे सुरु गर्नुहोस्",
     gratisAus: "आजका निःशुल्क अनुवाद सकियो। Plus सँग बिना सीमा जारी राख्नुहोस् – वा भोलि फेरि निःशुल्क।",
+    messenTitel: "के Diralo ले कुन विज्ञापनले मद्दत गर्छ भनेर नाप्न सक्छ?",
+    messenText: "त्यसपछि Google ले गुमनाम रूपमा हेर्छ कि कोही विज्ञापनबाट आयो र जस्तै कुराकानी सुरु गर्यो। कुनै सन्देश वा सामग्री पठाइँदैन। होम स्क्रिनको तल तपाईं यसलाई जुनसुकै बेला बदल्न सक्नुहुन्छ।",
+    messenJa: "हो, अनुमति दिनुहोस्",
+    messenNein: "होइन",
+    messenAendern: "विज्ञापन मापन बदल्नुहोस्",
     limitHeute: "आजको कोटा सकियो",
     limitWieder: "{h} घण्टामा फेरि निःशुल्क – वा अहिले नै जारी राख्नुहोस्:",
     probeGratis: "{n} दिन निःशुल्क",
@@ -3282,6 +3343,39 @@ function schritt(art, device) {
   }).catch(() => {});
 }
 
+/* Werbe-Messung (Google Analytics fuer Firebase) - NUR mit Einwilligung.
+   Standard ist aus (firebase.json). Damit Google Ads nicht auf billige
+   Installationen optimiert, sondern auf echte Gespraeche, melden wir wenige
+   Ereignisse ohne Inhalte: "gespraech", "einladung", "abo_start". */
+let messenAn = false;
+async function messenSetzen(an) {
+  messenAn = an;
+  AsyncStorage.setItem("diralo_messen", an ? "1" : "0").catch(() => {});
+  try {
+    const a = getAnalytics();
+    await setConsent(a, { analytics_storage: an, ad_storage: an, ad_user_data: an, ad_personalization: false });
+    await setAnalyticsCollectionEnabled(a, an);
+  } catch {}
+}
+function messenFragen() {
+  Alert.alert(t("messenTitel"), t("messenText"), [
+    { text: t("messenNein"), style: "cancel", onPress: () => messenSetzen(false) },
+    { text: t("messenJa"), onPress: () => messenSetzen(true) },
+  ], { cancelable: false });
+}
+function messen(name) {
+  if (!messenAn) return;
+  try { logEvent(getAnalytics(), name); } catch {}
+}
+/* Nur das erste Mal je Geraet (z. B. erstes echtes Gespraech). */
+async function messenEinmal(name) {
+  if (!messenAn) return;
+  const k = "diralo_m_" + name;
+  if (await AsyncStorage.getItem(k).catch(() => "1")) return;
+  AsyncStorage.setItem(k, "1").catch(() => {});
+  messen(name);
+}
+
 /* Dauerhafte Geraete-Kennung (fuer "meine" Nachrichten + Server-Limits). */
 async function geraeteId() {
   try {
@@ -3436,6 +3530,11 @@ function Haupt() {
   useEffect(() => {
     if (!bereit || !device) return;
     schritt("a_start", device);
+    /* Einmal fragen, ob die Werbe-Messung erlaubt ist; danach merken. */
+    AsyncStorage.getItem("diralo_messen").then((v) => {
+      if (v === "1" || v === "0") messenSetzen(v === "1");
+      else setTimeout(messenFragen, 1200);
+    }).catch(() => {});
     if (!name.trim()) { ohneNameRef.current = true; schritt("a_ohne_name", device); }
     let seit = Date.now(), fertig = false;
     const sub = AppState.addEventListener("change", (st) => {
@@ -3853,6 +3952,9 @@ function Home({ name, setName, lang, setLang, device, unten, onStart, onGruppe, 
       <Text style={s.note}>
         {t("datenschutz")}
       </Text>
+      <Pressable onPress={messenFragen} hitSlop={8}>
+        <Text style={[s.note, { textDecorationLine: "underline", marginTop: 4 }]}>{t("messenAendern")}</Text>
+      </Pressable>
       <UpdateHinweis />
     </ScrollView>
   );
@@ -4726,6 +4828,7 @@ function AboFenster({ offen, raum, onZu, onHinweis, art = "privat", grund = null
         const j = await r.json().catch(() => ({}));
         if (r.ok && j.fertig) {
           await finishTransaction({ purchase: kauf, isConsumable: false }).catch(() => {});
+          messenEinmal("abo_start");
           onHinweis(t("aboDanke"));
           onZu();
         } else if (j.wartet) {
@@ -5063,7 +5166,7 @@ function Chat({ raum, name, lang, device, unten, oben = 0, entwurf = "", onEntwu
       if (m.device === device) amEnde.current = true;   // eigene Nachricht: immer runter
       if (amEnde.current) scrollUnten();
       if (m.device !== device) gelesenMelden();
-      if (m.device !== device && m.device !== "demo") vielleichtBewerten();
+      if (m.device !== device && m.device !== "demo") { vielleichtBewerten(); messenEinmal("gespraech"); }
       /* Sprachnachricht ohne Mitschrift: Der Server schreibt nach und
          uebersetzt - dann ("translated") vorlesen. */
       if (m.device !== device && autoRef.current && !m.text && m.audioSeconds && AppState.currentState === "active") {
@@ -5262,6 +5365,7 @@ function Chat({ raum, name, lang, device, unten, oben = 0, entwurf = "", onEntwu
     setEinlWahl(null);
     setEinlZuletzt(ziel);
     AsyncStorage.setItem("diralo_einl_ziel", ziel).catch(() => {});
+    messen("einladung");
     /* Solange noch niemand anderes geschrieben hat: an den Bonus erinnern. */
     if (!nachrichten.some((m) => m.device !== device)) setHinweis(t("bonusHinweis"));
     /* Zaehlt wie in der Web-App (Admin: "Einladungen"). */
