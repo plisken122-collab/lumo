@@ -2120,6 +2120,9 @@ async function gratisErlaubt(req, art) {
   if (device && await hatPlus(device, req.body?.raeume)) return true;
   const wer = device || req.ip;
   const ok = take(`gratis:${art}:${wer}`, GRATIS_PRO_TAG[art], 24 * 60 * 60 * 1000);
+  /* Die App zeigt am Limit "wieder gratis in X Std." - das Fenster laeuft
+     ab der ersten Nutzung 24 Stunden. */
+  if (!ok) req.gratisWieder = counters.get(`gratis:${art}:${wer}`)?.until || null;
   if (!ok && !istIntern(req)) {
     zaehle(`grenze_${art}`);
     if (einmalHeute("grenze", wer)) zaehle("grenze_person");
@@ -2176,7 +2179,7 @@ app.post("/api/dolmetsch", express.json({ limit: "20kb" }), async (req, res) => 
   const wer = String(req.body?.device || req.ip).slice(0, 60);
   if (!text || !von || !nach) return res.status(400).json({ error: "Angaben unvollstaendig" });
   if (!take(`dolm:${wer}`, 40, 10 * 60 * 1000)) return res.status(429).json({ error: "Zu schnell" });
-  if (!(await gratisErlaubt(req, "dolmetsch"))) return res.status(402).json({ error: "gratis_aus", grenze: GRATIS_PRO_TAG.dolmetsch });
+  if (!(await gratisErlaubt(req, "dolmetsch"))) return res.status(402).json({ error: "gratis_aus", grenze: GRATIS_PRO_TAG.dolmetsch, wieder: req.gratisWieder || null });
   if (!take("hilfe:day", HILFE_PRO_TAG, 24 * 60 * 60 * 1000)) return res.status(429).json({ error: "Tagesgrenze" });
   const vonName = LANG_NAMES[von] || von, nachName = LANG_NAMES[nach] || nach;
   const prompt = `Du bist ein Dolmetscher in einem Gespraech von Angesicht zu Angesicht. Der Text ist gesprochene Sprache auf ${vonName} (${von}), von einer Spracherkennung mitgeschrieben - kleine Erkennungsfehler sinnvoll ausgleichen. Uebersetze natuerlich und muendlich nach ${nachName} (${nach}). Erklaere nichts.
@@ -2203,7 +2206,7 @@ app.post("/api/text-erklaeren", express.json({ limit: "40kb" }), async (req, res
   const wer = String(req.body?.device || req.ip).slice(0, 60);
   if (!text || !lang) return res.status(400).json({ error: "Angaben unvollstaendig" });
   if (!take(`teilen:${wer}`, 20, 10 * 60 * 1000)) return res.status(429).json({ error: "Zu schnell" });
-  if (!(await gratisErlaubt(req, "text"))) return res.status(402).json({ error: "gratis_aus", grenze: GRATIS_PRO_TAG.text });
+  if (!(await gratisErlaubt(req, "text"))) return res.status(402).json({ error: "gratis_aus", grenze: GRATIS_PRO_TAG.text, wieder: req.gratisWieder || null });
   if (!take("hilfe:day", HILFE_PRO_TAG, 24 * 60 * 60 * 1000)) return res.status(429).json({ error: "Tagesgrenze" });
   const ziel = LANG_NAMES[lang] || lang;
   const prompt = `Der folgende Text wurde aus einer anderen App geteilt (z. B. eine Chatnachricht, ein Post oder eine E-Mail). Erkenne die Sprache und uebersetze ihn natuerlich nach ${ziel} (${lang}).${erklaeren ? ` Schreibe ausserdem eine kurze Erklaerung auf ${ziel}: Was ist gemeint, welcher Tonfall (freundlich, ironisch, foermlich, veraergert ...), gibt es Redewendungen oder kulturelle Anspielungen? Hoechstens 3 kurze Saetze. Ist alles eindeutig, reicht ein Satz.` : ""}
@@ -2234,7 +2237,7 @@ app.post("/api/foto-text", express.json({ limit: "8mb" }), async (req, res) => {
     return res.status(400).json({ error: "Angaben unvollstaendig" });
   }
   if (!take(`foto:${wer}`, 10, 10 * 60 * 1000)) return res.status(429).json({ error: "Zu schnell" });
-  if (!(await gratisErlaubt(req, "foto"))) return res.status(402).json({ error: "gratis_aus", grenze: GRATIS_PRO_TAG.foto });
+  if (!(await gratisErlaubt(req, "foto"))) return res.status(402).json({ error: "gratis_aus", grenze: GRATIS_PRO_TAG.foto, wieder: req.gratisWieder || null });
   if (!take("hilfe:day", HILFE_PRO_TAG, 24 * 60 * 60 * 1000)) return res.status(429).json({ error: "Tagesgrenze" });
   const ziel = LANG_NAMES[lang] || lang;
   const prompt = `Lies allen Text auf diesem Foto (z. B. Speisekarte, Brief, Schild, Beipackzettel). Uebersetze ihn vollstaendig und gut lesbar nach ${ziel} (${lang}) - Absaetze und Aufzaehlungen beibehalten.${erklaeren ? ` Schreibe ausserdem eine kurze, einfache Erklaerung auf ${ziel}: Worum geht es, was muss der Leser tun oder beachten, gibt es Fristen oder Betraege?` : ""} Ist kein Text zu sehen, gib leere Felder zurueck.
@@ -2272,7 +2275,7 @@ app.post("/api/pdf-text", express.json({ limit: "12mb" }), async (req, res) => {
   const seiten = (roh.toString("latin1").match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
   if (seiten > PDF_MAX_SEITEN) return res.status(413).json({ error: "zu_viele_seiten", seiten });
   if (!take(`foto:${wer}`, 10, 10 * 60 * 1000)) return res.status(429).json({ error: "Zu schnell" });
-  if (!(await gratisErlaubt(req, "foto"))) return res.status(402).json({ error: "gratis_aus", grenze: GRATIS_PRO_TAG.foto });
+  if (!(await gratisErlaubt(req, "foto"))) return res.status(402).json({ error: "gratis_aus", grenze: GRATIS_PRO_TAG.foto, wieder: req.gratisWieder || null });
   if (!take("hilfe:day", HILFE_PRO_TAG, 24 * 60 * 60 * 1000)) return res.status(429).json({ error: "Tagesgrenze" });
   const ziel = LANG_NAMES[lang] || lang;
   const prompt = `Dieses PDF wurde aus einer anderen App geteilt (z. B. ein Brief vom Amt, eine Rechnung, ein Vertrag oder ein Formular). Lies den Text und uebersetze ihn vollstaendig und gut lesbar nach ${ziel} (${lang}) - Absaetze und Aufzaehlungen beibehalten, Kopf- und Fusszeilen, die sich auf jeder Seite wiederholen, nur einmal. Schreibe ausserdem eine kurze, einfache Erklaerung auf ${ziel}: Worum geht es, was muss der Leser tun oder beachten? Nenne Fristen und Betraege ausdruecklich. Wenn eine Zahl, ein Datum oder ein Betrag schlecht lesbar ist, schreibe das dazu.

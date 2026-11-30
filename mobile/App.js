@@ -227,6 +227,11 @@ const TEXTE = {
     dolmText: "Sprecht mit einem Handy: Jeder spricht in seiner Sprache, Diralo übersetzt und liest laut vor.",
     dolmStart: "🎙 Dolmetscher starten",
     gratisAus: "Die kostenlosen Übersetzungen für heute sind aufgebraucht. Mit Plus geht es unbegrenzt weiter – oder morgen wieder gratis.",
+    limitHeute: "Für heute aufgebraucht",
+    limitWieder: "In {h} Std. wieder gratis – oder jetzt sofort weiter:",
+    probeGratis: "{n} Tage gratis",
+    probeStart: "{p} zum Start",
+    danach: "danach {p}",
     fotoKnopf: "📷\nFoto übersetzen",
     textKnopf: "📝\nText übersetzen",
     textInfo: "Text einfügen oder schreiben – Diralo übersetzt ihn und erklärt auf Wunsch, was gemeint ist.",
@@ -464,6 +469,11 @@ const TEXTE = {
     dolmText: "Falem com um só telemóvel: cada um fala na sua língua, o Diralo traduz e lê em voz alta.",
     dolmStart: "🎙 Iniciar intérprete",
     gratisAus: "As traduções gratuitas de hoje acabaram. Com o Plus continua sem limites – ou amanhã volta a ser grátis.",
+    limitHeute: "Esgotado por hoje",
+    limitWieder: "Grátis de novo daqui a {h} h – ou continue já:",
+    probeGratis: "{n} dias grátis",
+    probeStart: "{p} para começar",
+    danach: "depois {p}",
     fotoKnopf: "📷\nTraduzir foto",
     textKnopf: "📝\nTraduzir texto",
     textInfo: "Cole ou escreva um texto – o Diralo traduz e, se quiser, explica o que significa.",
@@ -701,6 +711,11 @@ const TEXTE = {
     dolmText: "Talk with one phone: each person speaks their own language, Diralo translates and reads it aloud.",
     dolmStart: "🎙 Start interpreter",
     gratisAus: "Today's free translations are used up. Continue without limits with Plus – or free again tomorrow.",
+    limitHeute: "Used up for today",
+    limitWieder: "Free again in {h} h – or keep going right now:",
+    probeGratis: "{n} days free",
+    probeStart: "{p} to start",
+    danach: "then {p}",
     fotoKnopf: "📷\nTranslate photo",
     textKnopf: "📝\nTranslate text",
     textInfo: "Paste or write a text – Diralo translates it and, if you like, explains what it means.",
@@ -938,6 +953,11 @@ const TEXTE = {
     dolmText: "Hablad con un solo móvil: cada uno habla su idioma, Diralo traduce y lo lee en voz alta.",
     dolmStart: "🎙 Iniciar intérprete",
     gratisAus: "Las traducciones gratis de hoy se han agotado. Con Plus sigues sin límites, o mañana de nuevo gratis.",
+    limitHeute: "Agotado por hoy",
+    limitWieder: "Gratis de nuevo en {h} h, o sigue ahora mismo:",
+    probeGratis: "{n} días gratis",
+    probeStart: "{p} para empezar",
+    danach: "después {p}",
     fotoKnopf: "📷\nTraducir foto",
     textKnopf: "📝\nTraducir texto",
     textInfo: "Pega o escribe un texto: Diralo lo traduce y, si quieres, explica lo que significa.",
@@ -1175,6 +1195,11 @@ const TEXTE = {
     dolmText: "Parlez avec un seul téléphone : chacun parle sa langue, Diralo traduit et lit à voix haute.",
     dolmStart: "🎙 Lancer l'interprète",
     gratisAus: "Les traductions gratuites d'aujourd'hui sont épuisées. Continue sans limite avec Plus – ou gratuitement demain.",
+    limitHeute: "Épuisé pour aujourd'hui",
+    limitWieder: "De nouveau gratuit dans {h} h – ou continue tout de suite :",
+    probeGratis: "{n} jours gratuits",
+    probeStart: "{p} pour commencer",
+    danach: "puis {p}",
     fotoKnopf: "📷\nTraduire une photo",
     textKnopf: "📝\nTraduire un texte",
     textInfo: "Colle ou écris un texte – Diralo le traduit et, si tu veux, explique ce qu'il signifie.",
@@ -1412,6 +1437,11 @@ const TEXTE = {
     dolmText: "Parlate con un solo telefono: ognuno parla la sua lingua, Diralo traduce e legge ad alta voce.",
     dolmStart: "🎙 Avvia interprete",
     gratisAus: "Le traduzioni gratuite di oggi sono finite. Con Plus continui senza limiti, oppure di nuovo gratis domani.",
+    limitHeute: "Esaurito per oggi",
+    limitWieder: "Di nuovo gratis tra {h} ore, oppure continua subito:",
+    probeGratis: "{n} giorni gratis",
+    probeStart: "{p} per iniziare",
+    danach: "poi {p}",
     fotoKnopf: "📷\nTraduci foto",
     textKnopf: "📝\nTraduci testo",
     textInfo: "Incolla o scrivi un testo: Diralo lo traduce e, se vuoi, spiega cosa significa.",
@@ -1649,6 +1679,11 @@ const TEXTE = {
     dolmText: "1台のスマホで会話：それぞれ自分の言葉で話すと、Diraloが翻訳して読み上げます。",
     dolmStart: "🎙 通訳を開始",
     gratisAus: "今日の無料翻訳は使い切りました。Plusなら無制限で続けられます。明日また無料で使えます。",
+    limitHeute: "今日の分は使い切りました",
+    limitWieder: "{h}時間後にまた無料 – または今すぐ続ける：",
+    probeGratis: "{n}日間無料",
+    probeStart: "最初は{p}",
+    danach: "その後{p}",
     fotoKnopf: "📷\n写真を翻訳",
     textKnopf: "📝\nテキストを翻訳",
     textInfo: "テキストを貼り付けるか入力してください。Diraloが翻訳し、必要なら意味も説明します。",
@@ -1886,6 +1921,11 @@ const TEXTE = {
     dolmText: "एक ही फ़ोन से बात करें: हर कोई अपनी भाषा में बोले, Diralo अनुवाद करके पढ़कर सुनाता है।",
     dolmStart: "🎙 दुभाषिया शुरू करें",
     gratisAus: "आज के मुफ़्त अनुवाद खत्म हो गए। Plus के साथ बिना सीमा जारी रखें – या कल फिर मुफ़्त।",
+    limitHeute: "आज का कोटा खत्म",
+    limitWieder: "{h} घंटे में फिर मुफ़्त – या अभी जारी रखें:",
+    probeGratis: "{n} दिन मुफ़्त",
+    probeStart: "शुरुआत {p} में",
+    danach: "फिर {p}",
     fotoKnopf: "📷\nफ़ोटो का अनुवाद",
     textKnopf: "📝\nटेक्स्ट का अनुवाद",
     textInfo: "टेक्स्ट चिपकाएँ या लिखें – Diralo अनुवाद करता है और चाहें तो मतलब भी समझाता है।",
@@ -2123,6 +2163,11 @@ const TEXTE = {
     dolmText: "ایک ہی فون سے بات کریں: ہر کوئی اپنی زبان میں بولے، Diralo ترجمہ کر کے پڑھ کر سناتا ہے۔",
     dolmStart: "🎙 ترجمان شروع کریں",
     gratisAus: "آج کے مفت ترجمے ختم ہو گئے۔ Plus کے ساتھ بغیر حد کے جاری رکھیں – یا کل پھر مفت۔",
+    limitHeute: "آج کا کوٹہ ختم",
+    limitWieder: "{h} گھنٹے میں پھر مفت – یا ابھی جاری رکھیں:",
+    probeGratis: "{n} دن مفت",
+    probeStart: "شروع میں {p}",
+    danach: "پھر {p}",
     fotoKnopf: "📷\nتصویر کا ترجمہ",
     textKnopf: "📝\nمتن کا ترجمہ",
     textInfo: "متن چسپاں کریں یا لکھیں – Diralo ترجمہ کرتا ہے اور چاہیں تو مطلب بھی سمجھاتا ہے۔",
@@ -2360,6 +2405,11 @@ const TEXTE = {
     dolmText: "একটি ফোনেই কথা বলুন: প্রত্যেকে নিজের ভাষায় বলুন, Diralo অনুবাদ করে পড়ে শোনায়।",
     dolmStart: "🎙 দোভাষী চালু করুন",
     gratisAus: "আজকের ফ্রি অনুবাদ শেষ। Plus দিয়ে সীমা ছাড়াই চালিয়ে যান – অথবা কাল আবার ফ্রি।",
+    limitHeute: "আজকের কোটা শেষ",
+    limitWieder: "{h} ঘণ্টা পরে আবার ফ্রি – অথবা এখনই চালিয়ে যান:",
+    probeGratis: "{n} দিন ফ্রি",
+    probeStart: "শুরুতে {p}",
+    danach: "তারপর {p}",
     fotoKnopf: "📷\nছবি অনুবাদ",
     textKnopf: "📝\nলেখা অনুবাদ",
     textInfo: "লেখা পেস্ট করুন বা লিখুন – Diralo অনুবাদ করে, চাইলে মানেও বুঝিয়ে দেয়।",
@@ -2597,6 +2647,11 @@ const TEXTE = {
     dolmText: "ਇੱਕੋ ਫ਼ੋਨ ਨਾਲ ਗੱਲ ਕਰੋ: ਹਰ ਕੋਈ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਬੋਲੇ, Diralo ਅਨੁਵਾਦ ਕਰਕੇ ਪੜ੍ਹ ਕੇ ਸੁਣਾਉਂਦਾ ਹੈ।",
     dolmStart: "🎙 ਦੁਭਾਸ਼ੀਆ ਸ਼ੁਰੂ ਕਰੋ",
     gratisAus: "ਅੱਜ ਦੇ ਮੁਫ਼ਤ ਅਨੁਵਾਦ ਖਤਮ ਹੋ ਗਏ। Plus ਨਾਲ ਬਿਨਾਂ ਹੱਦ ਜਾਰੀ ਰੱਖੋ – ਜਾਂ ਕੱਲ੍ਹ ਫਿਰ ਮੁਫ਼ਤ।",
+    limitHeute: "ਅੱਜ ਦਾ ਕੋਟਾ ਖਤਮ",
+    limitWieder: "{h} ਘੰਟਿਆਂ ਵਿੱਚ ਫਿਰ ਮੁਫ਼ਤ – ਜਾਂ ਹੁਣੇ ਜਾਰੀ ਰੱਖੋ:",
+    probeGratis: "{n} ਦਿਨ ਮੁਫ਼ਤ",
+    probeStart: "ਸ਼ੁਰੂ ਵਿੱਚ {p}",
+    danach: "ਫਿਰ {p}",
     fotoKnopf: "📷\nਫ਼ੋਟੋ ਅਨੁਵਾਦ ਕਰੋ",
     textKnopf: "📝\nਲਿਖਤ ਦਾ ਅਨੁਵਾਦ",
     textInfo: "ਲਿਖਤ ਪੇਸਟ ਕਰੋ ਜਾਂ ਲਿਖੋ – Diralo ਅਨੁਵਾਦ ਕਰਦਾ ਹੈ ਅਤੇ ਚਾਹੋ ਤਾਂ ਮਤਲਬ ਵੀ ਸਮਝਾਉਂਦਾ ਹੈ।",
@@ -2834,6 +2889,11 @@ const TEXTE = {
     dolmText: "एउटै फोनबाट कुरा गर्नुहोस्: सबैले आफ्नै भाषामा बोल्नुहोस्, Diralo अनुवाद गरेर पढेर सुनाउँछ।",
     dolmStart: "🎙 दोभाषे सुरु गर्नुहोस्",
     gratisAus: "आजका निःशुल्क अनुवाद सकियो। Plus सँग बिना सीमा जारी राख्नुहोस् – वा भोलि फेरि निःशुल्क।",
+    limitHeute: "आजको कोटा सकियो",
+    limitWieder: "{h} घण्टामा फेरि निःशुल्क – वा अहिले नै जारी राख्नुहोस्:",
+    probeGratis: "{n} दिन निःशुल्क",
+    probeStart: "सुरुमा {p}",
+    danach: "त्यसपछि {p}",
     fotoKnopf: "📷\nफोटो अनुवाद",
     textKnopf: "📝\nपाठ अनुवाद",
     textInfo: "पाठ टाँस्नुहोस् वा लेख्नुहोस् – Diralo अनुवाद गर्छ र चाहे अर्थ पनि बुझाउँछ।",
@@ -2978,6 +3038,14 @@ async function chatsLaden() {
    Plus hat - dann gibt es kein Tageslimit. */
 async function meineCodes() {
   return (await chatsLaden()).slice(0, 30).map((c) => c.code);
+}
+/* Gratis-Limit erreicht: Der Server sagt, wann es wieder gratis ist -
+   das zeigt das Kauf-Fenster ("in X Std. wieder gratis - oder jetzt weiter"). */
+let gratisWieder = null;
+async function gratisFehler(r) {
+  const j = await r.json().catch(() => ({}));
+  gratisWieder = Number(j.wieder) || null;
+  throw new Error("gratis");
 }
 /* Plus haengt an einem Chat. Wer nur den Dolmetscher nutzt, bekommt
    seinen zuletzt benutzten Chat - oder einen neuen. */
@@ -3939,7 +4007,7 @@ function Dolmetscher({ lang, device, unten, onBack }) {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: gesagt, von, nach, device, raeume: await meineCodes() }),
       });
-      if (r.status === 402) throw new Error("gratis");
+      if (r.status === 402) await gratisFehler(r);
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.uebersetzt) throw new Error();
       if (sd === "ich") setDu((a) => ({ ...a, fuerMich: j.uebersetzt }));
@@ -3999,7 +4067,7 @@ function Dolmetscher({ lang, device, unten, onBack }) {
       <View style={{ flex: 1, paddingBottom: unten }}>
         <Haelfte sd="ich" daten={ich} />
       </View>
-      <AboFenster offen={Boolean(aboRaum)} raum={aboRaum} onZu={() => setAboRaum(null)} onHinweis={setFehler} />
+      <AboFenster offen={Boolean(aboRaum)} raum={aboRaum} grund="limit" onZu={() => setAboRaum(null)} onHinweis={setFehler} />
       <Sprachauswahl
         offen={wahl} aktuell={andere}
         onWahl={(c) => { setAndere(c); setWahl(false); setDu({ gesagt: "", fuerMich: "" }); setIch({ gesagt: "", fuerMich: "" }); }}
@@ -4066,7 +4134,7 @@ function Geteilt({ daten, lang, device, unten, onBack, onInChat }) {
             method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ bild: klein.base64, lang, erklaeren: true, device, raeume: await meineCodes() }),
           });
-          if (r.status === 402) throw new Error("gratis");
+          if (r.status === 402) await gratisFehler(r);
         } else if (daten.pdf) {
           if (daten.pdf.groesse > 8 * 1024 * 1024) throw new Error("zugross");
           const pdf = await new File(daten.pdf.uri).base64();
@@ -4074,13 +4142,14 @@ function Geteilt({ daten, lang, device, unten, onBack, onInChat }) {
             method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ pdf, lang, device, raeume: await meineCodes() }),
           });
-          if (r.status === 402) throw new Error("gratis");
+          if (r.status === 402) await gratisFehler(r);
           if (r.status === 413) throw new Error("zugross");
         } else {
           r = await fetch(`${SERVER_URL}/api/text-erklaeren`, {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text: daten.text, lang, erklaeren: true, device }),
+            body: JSON.stringify({ text: daten.text, lang, erklaeren: true, device, raeume: await meineCodes() }),
           });
+          if (r.status === 402) await gratisFehler(r);
         }
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error();
@@ -4111,7 +4180,7 @@ function Geteilt({ daten, lang, device, unten, onBack, onInChat }) {
           </View>
         )}
         {fehler && <Text style={s.aboFehler}>{fehler}</Text>}
-        <AboFenster offen={Boolean(aboRaum)} raum={aboRaum} onZu={() => setAboRaum(null)} onHinweis={setFehler} />
+        <AboFenster offen={Boolean(aboRaum)} raum={aboRaum} grund="limit" onZu={() => setAboRaum(null)} onHinweis={setFehler} />
         {ergebnis && !ergebnis.uebersetzt && <Text style={s.leer}>{t("keinText")}</Text>}
         {ergebnis?.uebersetzt ? (
           <View style={s.fotoKarte}>
@@ -4176,7 +4245,7 @@ function FotoUebersetzen({ lang, device, unten, onBack }) {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ bild: klein.base64, lang, erklaeren, device, raeume: await meineCodes() }),
       });
-      if (r.status === 402) throw new Error("gratis");
+      if (r.status === 402) await gratisFehler(r);
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error();
       setErgebnis(j);
@@ -4216,7 +4285,7 @@ function FotoUebersetzen({ lang, device, unten, onBack }) {
           </View>
         )}
         {fehler && <Text style={s.aboFehler}>{fehler}</Text>}
-        <AboFenster offen={Boolean(aboRaum)} raum={aboRaum} onZu={() => setAboRaum(null)} onHinweis={setFehler} />
+        <AboFenster offen={Boolean(aboRaum)} raum={aboRaum} grund="limit" onZu={() => setAboRaum(null)} onHinweis={setFehler} />
         {ergebnis && !ergebnis.uebersetzt && <Text style={s.leer}>{t("keinText")}</Text>}
         {ergebnis?.erklaerung ? (
           <View style={s.fotoKarte}>
@@ -4267,7 +4336,7 @@ function TextUebersetzen({ lang, device, unten, onBack }) {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: text.trim(), lang: ziel, erklaeren, device, raeume: await meineCodes() }),
       });
-      if (r.status === 402) throw new Error("gratis");
+      if (r.status === 402) await gratisFehler(r);
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.uebersetzt) throw new Error();
       setErgebnis(j);
@@ -4305,7 +4374,7 @@ function TextUebersetzen({ lang, device, unten, onBack }) {
         </Pressable>
         {laedt && <ActivityIndicator size="large" color={FARBE.navy} style={{ marginTop: 20 }} />}
         {fehler && <Text style={s.aboFehler}>{fehler}</Text>}
-        <AboFenster offen={Boolean(aboRaum)} raum={aboRaum} onZu={() => setAboRaum(null)} onHinweis={setFehler} />
+        <AboFenster offen={Boolean(aboRaum)} raum={aboRaum} grund="limit" onZu={() => setAboRaum(null)} onHinweis={setFehler} />
         {ergebnis?.uebersetzt ? (
           <View style={s.fotoKarte}>
             <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -4609,7 +4678,33 @@ function LernenFenster({ offen, onZu, nachrichten, lang, device, raum, onAbo, on
   );
 }
 
-function AboFenster({ offen, raum, onZu, onHinweis, art = "privat" }) {
+/* Welches Angebot eines Abos kaufen? Google liefert nur Angebote, fuer die
+   der Nutzer berechtigt ist - eines mit Probezeit/Einstiegspreis (mehrere
+   Preisphasen) geht vor den normalen Basistarif. */
+const phasen = (o) => o?.pricingPhasesAndroid?.pricingPhaseList || [];
+function angebotWahl(prod) {
+  const alle = (prod.subscriptionOffers || []).filter((o) => o.offerTokenAndroid);
+  return alle.find((o) => phasen(o).length > 1) || alle[0] || null;
+}
+/* "P7D" / "P1W" -> Tage (x Anzahl Zyklen). Monate grob als 30 Tage. */
+function phasenTage(ph) {
+  const m = /^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?$/.exec(ph?.billingPeriod || "");
+  if (!m) return 0;
+  const [, y, mo, w, d] = m.map((x) => Number(x) || 0);
+  return (y * 365 + mo * 30 + w * 7 + d) * Math.max(1, Number(ph.billingCycleCount) || 1);
+}
+function probeInfo(prod) {
+  const ph = phasen(angebotWahl(prod));
+  if (ph.length < 2) return null;
+  const erst = ph[0], dann = ph[ph.length - 1];
+  const gratis = Number(erst.priceAmountMicros) === 0;
+  return {
+    oben: gratis ? t("probeGratis").replace("{n}", String(phasenTage(erst) || 7)) : t("probeStart").replace("{p}", erst.formattedPrice),
+    unten: t("danach").replace("{p}", dann.formattedPrice),
+  };
+}
+
+function AboFenster({ offen, raum, onZu, onHinweis, art = "privat", grund = null }) {
   const [produkte, setProdukte] = useState([]);
   const [plan, setPlan] = useState(null);
   const [fehler, setFehler] = useState(null);
@@ -4676,7 +4771,7 @@ function AboFenster({ offen, raum, onZu, onHinweis, art = "privat" }) {
   }, [offen, raum]);
 
   const kaufen = async (prod) => {
-    const angebot = (prod.subscriptionOffers || []).find((o) => o.offerTokenAndroid);
+    const angebot = angebotWahl(prod);
     if (!angebot) { onHinweis(t("aboNichtDa")); return; }
     setKauftGerade(true);
     try {
@@ -4696,16 +4791,22 @@ function AboFenster({ offen, raum, onZu, onHinweis, art = "privat" }) {
   };
 
   const preis = (prod) => {
-    const angebot = (prod.subscriptionOffers || []).find((o) => o.offerTokenAndroid);
-    return angebot?.displayPrice || prod.displayPrice || "";
+    const ph = phasen(angebotWahl(prod));
+    if (ph.length) return ph[ph.length - 1].formattedPrice;
+    return angebotWahl(prod)?.displayPrice || prod.displayPrice || "";
   };
+  /* Am Limit: wann ist es wieder gratis? (aufgerundete Stunden) */
+  const stunden = gratisWieder && gratisWieder > Date.now() ? Math.max(1, Math.ceil((gratisWieder - Date.now()) / 3600000)) : null;
 
   return (
     <Modal visible={offen} transparent animationType="slide" onRequestClose={onZu}>
       <Pressable style={s.modalHinten} onPress={onZu} />
       <View style={s.modalBox}>
-        <Text style={s.modalTitel}>{t("aboTitel")}</Text>
-        {plan && (
+        <Text style={s.modalTitel}>{grund === "limit" ? t("limitHeute") : t("aboTitel")}</Text>
+        {grund === "limit" && (
+          <Text style={s.limitText}>{stunden ? t("limitWieder").replace("{h}", String(stunden)) : t("gratisAus")}</Text>
+        )}
+        {plan && grund !== "limit" && (
           <Text style={s.aboStand}>
             {plan.bezahlt
               ? t("aboAktiv").replace("{p}", t(PLAN_NAME[plan.plan] || "plusName"))
@@ -4729,10 +4830,17 @@ function AboFenster({ offen, raum, onZu, onHinweis, art = "privat" }) {
                   <Text style={s.aboName}>{t(PLAN_NAME[p])}</Text>
                   <Text style={s.aboBeschr}>{t(PLAN_TEXT[p])}</Text>
                 </View>
-                <View style={{ alignItems: "flex-end" }}>
-                  <Text style={s.aboPreis}>{preis(prod)}</Text>
-                  <Text style={s.aboBeschr}>{jahr ? t("jahr") : t("monat")}</Text>
-                </View>
+                {probeInfo(prod) ? (
+                  <View style={{ alignItems: "flex-end" }}>
+                    <Text style={[s.aboPreis, { color: "#1E7F4F" }]}>{probeInfo(prod).oben}</Text>
+                    <Text style={s.aboBeschr}>{probeInfo(prod).unten} {jahr ? t("jahr") : t("monat")}</Text>
+                  </View>
+                ) : (
+                  <View style={{ alignItems: "flex-end" }}>
+                    <Text style={s.aboPreis}>{preis(prod)}</Text>
+                    <Text style={s.aboBeschr}>{jahr ? t("jahr") : t("monat")}</Text>
+                  </View>
+                )}
               </Pressable>
             );
           })}
@@ -6330,6 +6438,7 @@ const s = StyleSheet.create({
   plusKnopf: { borderWidth: 1, borderColor: FARBE.gold, borderRadius: 16, paddingHorizontal: 10, paddingVertical: 5 },
   plusKnopfTxt: { color: FARBE.gold, fontWeight: "800", fontSize: 14 },
   aboStand: { color: FARBE.text, fontSize: 14, marginBottom: 10 },
+  limitText: { color: FARBE.text, fontSize: 15, lineHeight: 21, marginBottom: 12 },
   aboFehler: { color: "#9B2C25", fontSize: 14, marginVertical: 10 },
   aboZeile: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderColor: FARBE.grauHell, borderRadius: 14, padding: 14, marginBottom: 10, backgroundColor: FARBE.weiss },
   aboName: { fontSize: 16, fontWeight: "800", color: FARBE.navy },
