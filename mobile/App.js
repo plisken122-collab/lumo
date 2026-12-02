@@ -3348,8 +3348,12 @@ function schritt(art, device) {
    Installationen optimiert, sondern auf echte Gespraeche, melden wir wenige
    Ereignisse ohne Inhalte: "gespraech", "einladung", "abo_start". */
 let messenAn = false;
+/* null = noch nicht geladen, "offen" = noch nie gefragt, sonst "1"/"0". */
+let messenStand = null;
+let messenGezeigt = false;
 async function messenSetzen(an) {
   messenAn = an;
+  messenStand = an ? "1" : "0";
   AsyncStorage.setItem("diralo_messen", an ? "1" : "0").catch(() => {});
   try {
     const a = getAnalytics();
@@ -3362,6 +3366,18 @@ function messenFragen() {
     { text: t("messenNein"), style: "cancel", onPress: () => messenSetzen(false) },
     { text: t("messenJa"), onPress: () => messenSetzen(true) },
   ], { cancelable: false });
+}
+/* v24: Nicht mehr direkt beim Start fragen - die Frage lag ueber dem
+   Willkommens-Fenster, danach waehlten 73 % statt 42 % "Spaeter".
+   Jetzt erst, wenn jemand angekommen ist (Startseite nach dem
+   Willkommen bzw. nach dem ersten Chat, oder nach dem Einladen). */
+function messenNachholen(ms = 1500) {
+  if (messenGezeigt || messenStand === "1" || messenStand === "0") return;
+  setTimeout(() => {
+    if (messenGezeigt || messenStand !== "offen") return;
+    messenGezeigt = true;
+    messenFragen();
+  }, ms);
 }
 function messen(name) {
   if (!messenAn) return;
@@ -3533,7 +3549,7 @@ function Haupt() {
     /* Einmal fragen, ob die Werbe-Messung erlaubt ist; danach merken. */
     AsyncStorage.getItem("diralo_messen").then((v) => {
       if (v === "1" || v === "0") messenSetzen(v === "1");
-      else setTimeout(messenFragen, 1200);
+      else messenStand = "offen";
     }).catch(() => {});
     if (!name.trim()) { ohneNameRef.current = true; schritt("a_ohne_name", device); }
     let seit = Date.now(), fertig = false;
@@ -3735,6 +3751,20 @@ function Home({ name, setName, lang, setLang, device, unten, onStart, onGruppe, 
     return () => { weg = true; };
   }, [device, vorCode]);
   useEffect(() => { if (vorCode) setWillk(false); }, [vorCode]);
+  /* Werbe-Messung erst fragen, wenn kein anderes Fenster offen ist und
+     der Willkommens-Schritt erledigt ist oder es schon Chats gibt. */
+  useEffect(() => {
+    if (willk || nameFrage) return;
+    let weg = false;
+    const tm = setTimeout(async () => {
+      const w = await AsyncStorage.getItem("diralo_willkommen").catch(() => null);
+      if (weg) return;
+      if (w) return messenNachholen(0);
+      const liste = await chatsLaden().catch(() => []);
+      if (!weg && liste.length > 0) messenNachholen(0);
+    }, 2500);
+    return () => { weg = true; clearTimeout(tm); };
+  }, [willk, nameFrage]);
   const willkWahl = (was) => {
     setWillk(false);
     AsyncStorage.setItem("diralo_willkommen", "1").catch(() => {});
@@ -5375,7 +5405,7 @@ function Chat({ raum, name, lang, device, unten, oben = 0, entwurf = "", onEntwu
     }).catch(() => {});
     Share.share({
       message: `${einlTextFuer(ziel)}\n${einladungsLink(raum, ziel, name)}`,
-    }).catch(() => {});
+    }).then(() => messenNachholen(1500)).catch(() => {});
   };
   const einlListe = [...new Set([einlZuletzt, ...EINL_SCHNELL].filter(Boolean))].filter((c) => c !== lang && SPRACHEN.some((x) => x.code === c));
 
