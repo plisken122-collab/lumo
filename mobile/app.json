@@ -12,7 +12,7 @@
     },
     "android": {
       "package": "app.diralo.twa",
-      "versionCode": 25,
+      "versionCode": 26,
       "blockedPermissions": [
         "android.permission.ACCESS_FINE_LOCATION"
       ],

@@ -117,6 +117,7 @@ const TEXTE = {
     willkNachbarn: "🏠 Nachbarn, Vermieter, Freunde",
     willkVorOrt: "🎙️ Jemand steht gerade vor mir",
     willkSpaeter: "Später",
+    willkAllein: "✨ Erst mal allein ausprobieren",
     anrufSprache: "📞 Sprachanruf",
     anrufVideo: "🎥 Videoanruf",
     anrufKommt: "ruft dich an …",
@@ -364,6 +365,7 @@ const TEXTE = {
     willkNachbarn: "🏠 Vizinhos, senhorio, amigos",
     willkVorOrt: "🎙️ Alguém está aqui à minha frente",
     willkSpaeter: "Mais tarde",
+    willkAllein: "✨ Experimentar primeiro sozinho",
     anrufSprache: "📞 Chamada de voz",
     anrufVideo: "🎥 Videochamada",
     anrufKommt: "está a ligar …",
@@ -611,6 +613,7 @@ const TEXTE = {
     willkNachbarn: "🏠 Neighbours, landlord, friends",
     willkVorOrt: "🎙️ Someone is right here with me",
     willkSpaeter: "Later",
+    willkAllein: "✨ Try it on my own first",
     anrufSprache: "📞 Voice call",
     anrufVideo: "🎥 Video call",
     anrufKommt: "is calling …",
@@ -858,6 +861,7 @@ const TEXTE = {
     willkNachbarn: "🏠 Vecinos, casero, amigos",
     willkVorOrt: "🎙️ Alguien está aquí conmigo",
     willkSpaeter: "Más tarde",
+    willkAllein: "✨ Probar primero yo solo",
     anrufSprache: "📞 Llamada de voz",
     anrufVideo: "🎥 Videollamada",
     anrufKommt: "te está llamando …",
@@ -1105,6 +1109,7 @@ const TEXTE = {
     willkNachbarn: "🏠 Voisins, propriétaire, amis",
     willkVorOrt: "🎙️ Quelqu'un est là, devant moi",
     willkSpaeter: "Plus tard",
+    willkAllein: "✨ Essayer d'abord seul",
     anrufSprache: "📞 Appel vocal",
     anrufVideo: "🎥 Appel vidéo",
     anrufKommt: "t'appelle …",
@@ -1352,6 +1357,7 @@ const TEXTE = {
     willkNachbarn: "🏠 Vicini, padrone di casa, amici",
     willkVorOrt: "🎙️ C'è qualcuno qui con me",
     willkSpaeter: "Più tardi",
+    willkAllein: "✨ Prima provo da solo",
     anrufSprache: "📞 Chiamata vocale",
     anrufVideo: "🎥 Videochiamata",
     anrufKommt: "ti sta chiamando …",
@@ -1599,6 +1605,7 @@ const TEXTE = {
     willkNachbarn: "🏠 近所の人・大家さん・友達",
     willkVorOrt: "🎙️ 目の前に相手がいる",
     willkSpaeter: "あとで",
+    willkAllein: "✨ まず一人で試す",
     anrufSprache: "📞 音声通話",
     anrufVideo: "🎥 ビデオ通話",
     anrufKommt: "から着信中…",
@@ -1846,6 +1853,7 @@ const TEXTE = {
     willkNachbarn: "🏠 पड़ोसी, मकान मालिक, दोस्त",
     willkVorOrt: "🎙️ कोई अभी मेरे सामने है",
     willkSpaeter: "बाद में",
+    willkAllein: "✨ पहले खुद आज़माएँ",
     anrufSprache: "📞 वॉइस कॉल",
     anrufVideo: "🎥 वीडियो कॉल",
     anrufKommt: "कॉल कर रहे हैं …",
@@ -2093,6 +2101,7 @@ const TEXTE = {
     willkNachbarn: "🏠 پڑوسی، مالک مکان، دوست",
     willkVorOrt: "🎙️ کوئی ابھی میرے سامنے ہے",
     willkSpaeter: "بعد میں",
+    willkAllein: "✨ پہلے خود آزمائیں",
     anrufSprache: "📞 وائس کال",
     anrufVideo: "🎥 ویڈیو کال",
     anrufKommt: "کال کر رہے ہیں …",
@@ -2340,6 +2349,7 @@ const TEXTE = {
     willkNachbarn: "🏠 প্রতিবেশী, বাড়িওয়ালা, বন্ধু",
     willkVorOrt: "🎙️ কেউ এখন আমার সামনে আছে",
     willkSpaeter: "পরে",
+    willkAllein: "✨ আগে নিজে চেষ্টা করি",
     anrufSprache: "📞 ভয়েস কল",
     anrufVideo: "🎥 ভিডিও কল",
     anrufKommt: "কল করছেন …",
@@ -2587,6 +2597,7 @@ const TEXTE = {
     willkNachbarn: "🏠 ਗੁਆਂਢੀ, ਮਕਾਨ ਮਾਲਕ, ਦੋਸਤ",
     willkVorOrt: "🎙️ ਕੋਈ ਹੁਣੇ ਮੇਰੇ ਸਾਹਮਣੇ ਹੈ",
     willkSpaeter: "ਬਾਅਦ ਵਿੱਚ",
+    willkAllein: "✨ ਪਹਿਲਾਂ ਖੁਦ ਅਜ਼ਮਾਓ",
     anrufSprache: "📞 ਵੌਇਸ ਕਾਲ",
     anrufVideo: "🎥 ਵੀਡੀਓ ਕਾਲ",
     anrufKommt: "ਕਾਲ ਕਰ ਰਹੇ ਹਨ …",
@@ -2834,6 +2845,7 @@ const TEXTE = {
     willkNachbarn: "🏠 छिमेकी, घरबेटी, साथी",
     willkVorOrt: "🎙️ कोही अहिले मेरो अगाडि हुनुहुन्छ",
     willkSpaeter: "पछि",
+    willkAllein: "✨ पहिले आफैं प्रयास गर्छु",
     anrufSprache: "📞 भ्वाइस कल",
     anrufVideo: "🎥 भिडियो कल",
     anrufKommt: "कल गर्दै हुनुहुन्छ …",
@@ -3420,6 +3432,15 @@ export default function App() {
   );
 }
 
+/* Beispielsatz fuer "Erst mal allein ausprobieren": fremde Sprache rein,
+   eigene Sprache raus - so wie es im Chat mit einer anderen Person waere. */
+function beispielStart(lang) {
+  const text = lang === "en"
+    ? "Olá! Que bom conhecer-te. Amanhã às 10h podemos tomar um café juntos?"
+    : "Hi! Nice to meet you. Shall we have a coffee together tomorrow at 10?";
+  return { text, ziel: lang };
+}
+
 function Haupt() {
   const insets = useSafeAreaInsets();
   const [bereit, setBereit] = useState(false);
@@ -3431,6 +3452,7 @@ function Haupt() {
   /* "Neuer Chat": im leeren Chat gleich die Einladung oeffnen. */
   const [neuStart, setNeuStart] = useState(false);
   const [ansicht, setAnsicht] = useState(null); // "dolmetsch" | "foto" | "geteilt" | null
+  const [textStart, setTextStart] = useState(null);
   /* Teilen-Menue von Android: Text oder Bild aus einer anderen App. */
   const { hasShareIntent, shareIntent, resetShareIntent } = useShareIntent({ resetOnBackground: true });
   const [geteilt, setGeteilt] = useState(null);
@@ -3615,7 +3637,7 @@ function Haupt() {
         ) : ansicht === "foto" ? (
           <FotoUebersetzen lang={lang} device={device} unten={insets.bottom} onBack={() => setAnsicht(null)} />
         ) : ansicht === "text" ? (
-          <TextUebersetzen lang={lang} device={device} unten={insets.bottom} onBack={() => setAnsicht(null)} />
+          <TextUebersetzen lang={lang} device={device} unten={insets.bottom} start={textStart} onBack={() => { setAnsicht(null); setTextStart(null); }} />
         ) : raum ? (
           <Chat
             raum={raum} name={name.trim()} lang={lang} device={device}
@@ -3637,6 +3659,7 @@ function Haupt() {
             onJoin={betreten}
             vorCode={linkCode}
             onHilfe={setAnsicht}
+            onAllein={() => { setTextStart(beispielStart(lang)); setAnsicht("text"); }}
           />
         )}
       </View>
@@ -3694,7 +3717,7 @@ function UpdateHinweis() {
   );
 }
 
-function Home({ name, setName, lang, setLang, device, unten, onStart, onGruppe, onJoin, onHilfe, vorCode = null }) {
+function Home({ name, setName, lang, setLang, device, unten, onStart, onGruppe, onJoin, onHilfe, onAllein, vorCode = null }) {
   const [code, setCode] = useState("");
   /* Code aus einem Einladungs-Link schon eintragen (Name fehlt noch). */
   useEffect(() => { if (vorCode) setCode(vorCode); }, [vorCode]);
@@ -3775,6 +3798,9 @@ function Home({ name, setName, lang, setLang, device, unten, onStart, onGruppe, 
     } else if (was === "dolm") {
       schritt("a_willk_dolm", device);
       onHilfe("dolmetsch");
+    } else if (was === "allein") {
+      schritt("a_willk_allein", device);
+      onAllein?.();
     } else schritt("a_willk_spaeter", device);
   };
 
@@ -3938,8 +3964,9 @@ function Home({ name, setName, lang, setLang, device, unten, onStart, onGruppe, 
             <Text style={s.sprachZeileTxt}>{t("willkVorOrt")}</Text>
             <Text style={[s.sprachZeileTxt, { color: FARBE.navy }]}>›</Text>
           </Pressable>
-          <Pressable style={[s.sprachZeile, { borderBottomWidth: 0 }]} onPress={() => willkWahl("spaeter")}>
-            <Text style={[s.sprachZeileTxt, { color: FARBE.grau }]}>{t("willkSpaeter")}</Text>
+          <Pressable style={[s.sprachZeile, { borderBottomWidth: 0, backgroundColor: "#FFF6DD" }]} onPress={() => willkWahl("allein")}>
+            <Text style={[s.sprachZeileTxt, { fontWeight: "700", color: FARBE.navy }]}>{t("willkAllein")}</Text>
+            <Text style={[s.sprachZeileTxt, { color: FARBE.navy }]}>›</Text>
           </Pressable>
         </View>
       </Modal>
@@ -4449,10 +4476,10 @@ function FotoUebersetzen({ lang, device, unten, onBack }) {
    Einfacher Uebersetzer ohne Chat: Text einfuegen, Zielsprache waehlen
    (Standard: meine Sprache), auf Wunsch kurz erklaeren lassen.
    Gleiches Gratis-Kontingent wie Foto und Dolmetscher. */
-function TextUebersetzen({ lang, device, unten, onBack }) {
+function TextUebersetzen({ lang, device, unten, onBack, start = null }) {
   const [aboRaum, setAboRaum] = useState(null);
-  const [text, setText] = useState("");
-  const [ziel, setZiel] = useState(lang);
+  const [text, setText] = useState(start?.text || "");
+  const [ziel, setZiel] = useState(start?.ziel || lang);
   const [wahl, setWahl] = useState(false);
   const [erklaeren, setErklaeren] = useState(false);
   const [laedt, setLaedt] = useState(false);
@@ -4480,6 +4507,8 @@ function TextUebersetzen({ lang, device, unten, onBack }) {
       setLaedt(false);
     }
   };
+  /* Vom Willkommen ("allein ausprobieren"): Beispielsatz sofort uebersetzen. */
+  useEffect(() => { if (start?.text) los(); }, []);
 
   return (
     <View style={[s.full, { backgroundColor: FARBE.hell }]}>
