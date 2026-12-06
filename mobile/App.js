@@ -110,8 +110,10 @@ const TEXTE = {
     nameFrage: "Wie heißt du?",
     nameFrageText: "So sehen dich die anderen im Chat.",
     weiterKnopf: "Weiter",
-    willkTitel: "Mit wem möchtest du sprechen?",
-    willkText: "Diralo übersetzt zwischen zwei Menschen. Lade gleich deine Person ein – sie bekommt einen Link und schreibt in ihrer Sprache.",
+    willkTitel: "Wobei soll Diralo dir helfen?",
+    willkText: "Das geht sofort, auch ohne zweite Person:",
+    willkFoto: "📄 Brief oder Schild fotografieren",
+    willkOderEinl: "Oder lade jemanden zum Chat ein:",
     willkFamilie: "👨‍👩‍👧 Familie oder Partner",
     willkArbeit: "💼 Kollegen oder Chef",
     willkNachbarn: "🏠 Nachbarn, Vermieter, Freunde",
@@ -358,8 +360,10 @@ const TEXTE = {
     nameFrage: "Como se chama?",
     nameFrageText: "É assim que os outros o veem no chat.",
     weiterKnopf: "Continuar",
-    willkTitel: "Com quem queres falar?",
-    willkText: "O Diralo traduz entre duas pessoas. Convida já a tua pessoa – ela recebe um link e escreve na língua dela.",
+    willkTitel: "Em que pode o Diralo ajudar-te?",
+    willkText: "Funciona já, mesmo sem outra pessoa:",
+    willkFoto: "📄 Fotografar uma carta ou placa",
+    willkOderEinl: "Ou convida alguém para conversar:",
     willkFamilie: "👨‍👩‍👧 Família ou parceiro(a)",
     willkArbeit: "💼 Colegas ou chefe",
     willkNachbarn: "🏠 Vizinhos, senhorio, amigos",
@@ -606,8 +610,10 @@ const TEXTE = {
     nameFrage: "What's your name?",
     nameFrageText: "This is how others see you in the chat.",
     weiterKnopf: "Continue",
-    willkTitel: "Who do you want to talk to?",
-    willkText: "Diralo translates between two people. Invite your person now – they get a link and write in their own language.",
+    willkTitel: "What can Diralo help you with?",
+    willkText: "Works right away, even without a second person:",
+    willkFoto: "📄 Photograph a letter or sign",
+    willkOderEinl: "Or invite someone to chat:",
     willkFamilie: "👨‍👩‍👧 Family or partner",
     willkArbeit: "💼 Colleagues or boss",
     willkNachbarn: "🏠 Neighbours, landlord, friends",
@@ -854,8 +860,10 @@ const TEXTE = {
     nameFrage: "¿Cómo te llamas?",
     nameFrageText: "Así te verán los demás en el chat.",
     weiterKnopf: "Continuar",
-    willkTitel: "¿Con quién quieres hablar?",
-    willkText: "Diralo traduce entre dos personas. Invita ya a tu persona: recibe un enlace y escribe en su idioma.",
+    willkTitel: "¿En qué te ayuda Diralo?",
+    willkText: "Funciona ya, incluso sin otra persona:",
+    willkFoto: "📄 Fotografiar una carta o un cartel",
+    willkOderEinl: "O invita a alguien a chatear:",
     willkFamilie: "👨‍👩‍👧 Familia o pareja",
     willkArbeit: "💼 Compañeros o jefe",
     willkNachbarn: "🏠 Vecinos, casero, amigos",
@@ -1102,8 +1110,10 @@ const TEXTE = {
     nameFrage: "Comment t'appelles-tu ?",
     nameFrageText: "C'est ainsi que les autres te verront dans le chat.",
     weiterKnopf: "Continuer",
-    willkTitel: "Avec qui veux-tu parler ?",
-    willkText: "Diralo traduit entre deux personnes. Invite ta personne maintenant : elle reçoit un lien et écrit dans sa langue.",
+    willkTitel: "Pour quoi Diralo peut-il t'aider ?",
+    willkText: "Ça marche tout de suite, même sans autre personne :",
+    willkFoto: "📄 Photographier une lettre ou un panneau",
+    willkOderEinl: "Ou invite quelqu'un à discuter :",
     willkFamilie: "👨‍👩‍👧 Famille ou partenaire",
     willkArbeit: "💼 Collègues ou patron",
     willkNachbarn: "🏠 Voisins, propriétaire, amis",
@@ -1350,8 +1360,10 @@ const TEXTE = {
     nameFrage: "Come ti chiami?",
     nameFrageText: "Così ti vedranno gli altri nella chat.",
     weiterKnopf: "Continua",
-    willkTitel: "Con chi vuoi parlare?",
-    willkText: "Diralo traduce tra due persone. Invita subito la tua persona: riceve un link e scrive nella sua lingua.",
+    willkTitel: "In cosa può aiutarti Diralo?",
+    willkText: "Funziona subito, anche senza un'altra persona:",
+    willkFoto: "📄 Fotografa una lettera o un cartello",
+    willkOderEinl: "Oppure invita qualcuno in chat:",
     willkFamilie: "👨‍👩‍👧 Famiglia o partner",
     willkArbeit: "💼 Colleghi o capo",
     willkNachbarn: "🏠 Vicini, padrone di casa, amici",
@@ -1598,8 +1610,10 @@ const TEXTE = {
     nameFrage: "お名前は？",
     nameFrageText: "チャットで相手に表示される名前です。",
     weiterKnopf: "次へ",
-    willkTitel: "誰と話したいですか？",
-    willkText: "Diraloは2人の間で翻訳します。今すぐ相手を招待しましょう。相手はリンクを受け取り、自分の言語で書けます。",
+    willkTitel: "Diraloで何をしますか？",
+    willkText: "相手がいなくても、すぐに使えます：",
+    willkFoto: "📄 手紙や看板を撮影する",
+    willkOderEinl: "または相手をチャットに招待：",
     willkFamilie: "👨‍👩‍👧 家族・パートナー",
     willkArbeit: "💼 同僚・上司",
     willkNachbarn: "🏠 近所の人・大家さん・友達",
@@ -1846,8 +1860,10 @@ const TEXTE = {
     nameFrage: "आपका नाम क्या है?",
     nameFrageText: "चैट में दूसरे आपको इसी नाम से देखेंगे।",
     weiterKnopf: "आगे",
-    willkTitel: "आप किससे बात करना चाहते हैं?",
-    willkText: "Diralo दो लोगों के बीच अनुवाद करता है। अभी अपने साथी को बुलाएँ – उन्हें एक लिंक मिलेगा और वे अपनी भाषा में लिखेंगे।",
+    willkTitel: "Diralo आपकी किसमें मदद करे?",
+    willkText: "यह तुरंत काम करता है, दूसरे व्यक्ति के बिना भी:",
+    willkFoto: "📄 पत्र या बोर्ड की फ़ोटो लें",
+    willkOderEinl: "या किसी को चैट पर बुलाएँ:",
     willkFamilie: "👨‍👩‍👧 परिवार या जीवनसाथी",
     willkArbeit: "💼 सहकर्मी या बॉस",
     willkNachbarn: "🏠 पड़ोसी, मकान मालिक, दोस्त",
@@ -2094,8 +2110,10 @@ const TEXTE = {
     nameFrage: "آپ کا نام کیا ہے؟",
     nameFrageText: "چیٹ میں دوسرے آپ کو اسی نام سے دیکھیں گے۔",
     weiterKnopf: "آگے",
-    willkTitel: "آپ کس سے بات کرنا چاہتے ہیں؟",
-    willkText: "Diralo دو لوگوں کے درمیان ترجمہ کرتا ہے۔ ابھی اپنے ساتھی کو دعوت دیں – انہیں ایک لنک ملے گا اور وہ اپنی زبان میں لکھیں گے۔",
+    willkTitel: "Diralo آپ کی کس میں مدد کرے؟",
+    willkText: "یہ فوراً کام کرتا ہے، دوسرے شخص کے بغیر بھی:",
+    willkFoto: "📄 خط یا بورڈ کی تصویر لیں",
+    willkOderEinl: "یا کسی کو چیٹ پر بلائیں:",
     willkFamilie: "👨‍👩‍👧 خاندان یا شریکِ حیات",
     willkArbeit: "💼 ساتھی یا باس",
     willkNachbarn: "🏠 پڑوسی، مالک مکان، دوست",
@@ -2342,8 +2360,10 @@ const TEXTE = {
     nameFrage: "আপনার নাম কী?",
     nameFrageText: "চ্যাটে অন্যরা আপনাকে এই নামে দেখবে।",
     weiterKnopf: "এগিয়ে যান",
-    willkTitel: "আপনি কার সাথে কথা বলতে চান?",
-    willkText: "Diralo দুজন মানুষের মধ্যে অনুবাদ করে। এখনই আপনার মানুষটিকে আমন্ত্রণ জানান – তিনি একটি লিঙ্ক পাবেন এবং নিজের ভাষায় লিখবেন।",
+    willkTitel: "Diralo আপনাকে কীসে সাহায্য করবে?",
+    willkText: "এখনই কাজ করে, অন্য কেউ না থাকলেও:",
+    willkFoto: "📄 চিঠি বা সাইনবোর্ডের ছবি তুলুন",
+    willkOderEinl: "অথবা কাউকে চ্যাটে আমন্ত্রণ জানান:",
     willkFamilie: "👨‍👩‍👧 পরিবার বা সঙ্গী",
     willkArbeit: "💼 সহকর্মী বা বস",
     willkNachbarn: "🏠 প্রতিবেশী, বাড়িওয়ালা, বন্ধু",
@@ -2590,8 +2610,10 @@ const TEXTE = {
     nameFrage: "ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?",
     nameFrageText: "ਚੈਟ ਵਿੱਚ ਦੂਜੇ ਤੁਹਾਨੂੰ ਇਸੇ ਨਾਮ ਨਾਲ ਦੇਖਣਗੇ।",
     weiterKnopf: "ਅੱਗੇ",
-    willkTitel: "ਤੁਸੀਂ ਕਿਸ ਨਾਲ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
-    willkText: "Diralo ਦੋ ਲੋਕਾਂ ਵਿਚਕਾਰ ਅਨੁਵਾਦ ਕਰਦਾ ਹੈ। ਹੁਣੇ ਆਪਣੇ ਸਾਥੀ ਨੂੰ ਸੱਦਾ ਦਿਓ – ਉਹਨਾਂ ਨੂੰ ਇੱਕ ਲਿੰਕ ਮਿਲੇਗਾ ਅਤੇ ਉਹ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਲਿਖਣਗੇ।",
+    willkTitel: "Diralo ਤੁਹਾਡੀ ਕਿਸ ਵਿੱਚ ਮਦਦ ਕਰੇ?",
+    willkText: "ਇਹ ਤੁਰੰਤ ਕੰਮ ਕਰਦਾ ਹੈ, ਦੂਜੇ ਵਿਅਕਤੀ ਤੋਂ ਬਿਨਾਂ ਵੀ:",
+    willkFoto: "📄 ਚਿੱਠੀ ਜਾਂ ਬੋਰਡ ਦੀ ਫੋਟੋ ਲਓ",
+    willkOderEinl: "ਜਾਂ ਕਿਸੇ ਨੂੰ ਚੈਟ ਲਈ ਸੱਦਾ ਦਿਓ:",
     willkFamilie: "👨‍👩‍👧 ਪਰਿਵਾਰ ਜਾਂ ਜੀਵਨ ਸਾਥੀ",
     willkArbeit: "💼 ਸਾਥੀ ਕਰਮਚਾਰੀ ਜਾਂ ਬੌਸ",
     willkNachbarn: "🏠 ਗੁਆਂਢੀ, ਮਕਾਨ ਮਾਲਕ, ਦੋਸਤ",
@@ -2838,8 +2860,10 @@ const TEXTE = {
     nameFrage: "तपाईंको नाम के हो?",
     nameFrageText: "च्याटमा अरूले तपाईंलाई यही नामले देख्छन्।",
     weiterKnopf: "अगाडि",
-    willkTitel: "तपाईं कोसँग कुरा गर्न चाहनुहुन्छ?",
-    willkText: "Diralo ले दुई व्यक्तिबीच अनुवाद गर्छ। अहिले नै आफ्नो व्यक्तिलाई निम्त्याउनुहोस् – उहाँले लिङ्क पाउनुहुन्छ र आफ्नै भाषामा लेख्नुहुन्छ।",
+    willkTitel: "Diralo ले तपाईंलाई केमा मद्दत गरोस्?",
+    willkText: "यो तुरुन्तै काम गर्छ, अर्को व्यक्ति बिना पनि:",
+    willkFoto: "📄 चिठी वा बोर्डको फोटो खिच्नुहोस्",
+    willkOderEinl: "वा कसैलाई च्याटमा बोलाउनुहोस्:",
     willkFamilie: "👨‍👩‍👧 परिवार वा जीवनसाथी",
     willkArbeit: "💼 सहकर्मी वा हाकिम",
     willkNachbarn: "🏠 छिमेकी, घरबेटी, साथी",
@@ -3798,6 +3822,9 @@ function Home({ name, setName, lang, setLang, device, unten, onStart, onGruppe, 
     } else if (was === "dolm") {
       schritt("a_willk_dolm", device);
       onHilfe("dolmetsch");
+    } else if (was === "foto") {
+      schritt("a_willk_foto", device);
+      onHilfe("foto");
     } else if (was === "allein") {
       schritt("a_willk_allein", device);
       onAllein?.();
@@ -3954,16 +3981,23 @@ function Home({ name, setName, lang, setLang, device, unten, onStart, onGruppe, 
         <View style={[s.modalBox, { maxHeight: "85%", paddingBottom: 16 + unten }]}>
           <Text style={[s.modalTitel, { fontSize: 19 }]}>{t("willkTitel")}</Text>
           <Text style={[s.leerText, { textAlign: "left", paddingHorizontal: 20, marginBottom: 6 }]}>{t("willkText")}</Text>
+          {/* v27: Erst das, was allein sofort nuetzt (Foto, Dolmetscher) -
+              einladen kommt danach. Bis v26 drueckten ~70 % "Spaeter". */}
+          <View style={{ flexDirection: "row", gap: 10, paddingHorizontal: 16, marginTop: 6, marginBottom: 10 }}>
+            <Pressable style={[s.hilfeKnopf, { flex: 1, paddingVertical: 18, backgroundColor: FARBE.navy, borderColor: FARBE.navy }]} onPress={() => willkWahl("foto")}>
+              <Text style={[s.hilfeKnopfTxt, { color: "#fff", fontSize: 16, fontWeight: "700", textAlign: "center" }]}>{t("willkFoto")}</Text>
+            </Pressable>
+            <Pressable style={[s.hilfeKnopf, { flex: 1, paddingVertical: 18, backgroundColor: FARBE.navy, borderColor: FARBE.navy }]} onPress={() => willkWahl("dolm")}>
+              <Text style={[s.hilfeKnopfTxt, { color: "#fff", fontSize: 16, fontWeight: "700", textAlign: "center" }]}>{t("willkVorOrt")}</Text>
+            </Pressable>
+          </View>
+          <Text style={[s.leerText, { textAlign: "left", paddingHorizontal: 20, marginTop: 4, marginBottom: 2 }]}>{t("willkOderEinl")}</Text>
           {["willkFamilie", "willkArbeit", "willkNachbarn"].map((k) => (
             <Pressable key={k} style={s.sprachZeile} onPress={() => willkWahl("einl")}>
               <Text style={[s.sprachZeileTxt, { fontWeight: "700" }]}>{t(k)}</Text>
               <Text style={[s.sprachZeileTxt, { color: FARBE.navy }]}>›</Text>
             </Pressable>
           ))}
-          <Pressable style={s.sprachZeile} onPress={() => willkWahl("dolm")}>
-            <Text style={s.sprachZeileTxt}>{t("willkVorOrt")}</Text>
-            <Text style={[s.sprachZeileTxt, { color: FARBE.navy }]}>›</Text>
-          </Pressable>
           <Pressable style={[s.sprachZeile, { borderBottomWidth: 0, backgroundColor: "#FFF6DD" }]} onPress={() => willkWahl("allein")}>
             <Text style={[s.sprachZeileTxt, { fontWeight: "700", color: FARBE.navy }]}>{t("willkAllein")}</Text>
             <Text style={[s.sprachZeileTxt, { color: FARBE.navy }]}>›</Text>
