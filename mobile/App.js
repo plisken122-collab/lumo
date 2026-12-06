@@ -16,6 +16,7 @@ import {
   View, Text, TextInput, FlatList, Pressable, Image, Alert, Linking,
   ScrollView, Modal, Share, Platform, AppState,
   KeyboardAvoidingView, Keyboard, StyleSheet, StatusBar, ActivityIndicator,
+  Animated, PanResponder, useWindowDimensions,
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import * as DocumentPicker from "expo-document-picker";
@@ -6223,9 +6224,7 @@ function MedienAnsicht({ id, art, onZu }) {
   return (
     <Modal visible animationType="fade" onRequestClose={onZu} statusBarTranslucent>
       <View style={{ flex: 1, backgroundColor: "#000", justifyContent: "center" }}>
-        {art === "video" ? <VideoVoll url={url} /> : (
-          <GifBild source={{ uri: url }} style={{ width: "100%", height: "100%" }} contentFit="contain" />
-        )}
+        {art === "video" ? <VideoVoll url={url} /> : <ZoomBild uri={url} />}
         <View style={{ position: "absolute", top: 40, left: 0, right: 0, flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 16 }}>
           <Pressable onPress={onZu} hitSlop={12} style={s.medienKnopf}>
             <Text style={s.medienKnopfTxt}>✕</Text>
@@ -6236,6 +6235,96 @@ function MedienAnsicht({ id, art, onZu }) {
         </View>
       </View>
     </Modal>
+  );
+}
+
+/* Foto im Vollbild mit Zoom: zwei Finger auseinander = groesser (bis 5x),
+   ein Finger verschiebt das vergroesserte Bild, Doppeltipp springt auf
+   2,5x an die getippte Stelle bzw. zurueck. Nur React-Native-Bordmittel
+   (PanResponder + Animated), keine Zusatzbibliothek. */
+const ZOOM_MAX = 5;
+const ZOOM_DOPPEL = 2.5;
+
+function ZoomBild({ uri }) {
+  const { width: W, height: H } = useWindowDimensions();
+  const scale = useRef(new Animated.Value(1)).current;
+  const tx = useRef(new Animated.Value(0)).current;
+  const ty = useRef(new Animated.Value(0)).current;
+  const z = useRef({ s: 1, x: 0, y: 0, s0: 1, x0: 0, y0: 0, d0: 0, gx: 0, gy: 0, bewegt: false, letzterTipp: 0 }).current;
+  const masse = useRef({ W, H });
+  masse.current = { W, H };
+
+  const begrenzen = (s, x, y) => {
+    const mx = (masse.current.W * (s - 1)) / 2;
+    const my = (masse.current.H * (s - 1)) / 2;
+    return [Math.max(-mx, Math.min(mx, x)), Math.max(-my, Math.min(my, y))];
+  };
+  const setzen = (s, x, y, weich) => {
+    z.s = s; z.x = x; z.y = y;
+    if (weich) {
+      Animated.parallel([
+        Animated.spring(scale, { toValue: s, useNativeDriver: true, friction: 7 }),
+        Animated.spring(tx, { toValue: x, useNativeDriver: true, friction: 7 }),
+        Animated.spring(ty, { toValue: y, useNativeDriver: true, friction: 7 }),
+      ]).start();
+    } else {
+      scale.setValue(s); tx.setValue(x); ty.setValue(y);
+    }
+  };
+  const abstand = (t) => Math.hypot(t[0].pageX - t[1].pageX, t[0].pageY - t[1].pageY);
+
+  const pan = useMemo(() => PanResponder.create({
+    onStartShouldSetPanResponder: () => true,
+    onMoveShouldSetPanResponder: () => true,
+    onPanResponderTerminationRequest: () => false,
+    onPanResponderGrant: () => {
+      z.s0 = z.s; z.x0 = z.x; z.y0 = z.y; z.d0 = 0; z.gx = 0; z.gy = 0; z.bewegt = false;
+    },
+    onPanResponderMove: (e, g) => {
+      const t = e.nativeEvent.touches;
+      if (t.length >= 2) {
+        const d = abstand(t);
+        if (!z.d0) { z.d0 = d; z.s0 = z.s; z.x0 = z.x; z.y0 = z.y; z.gx = g.dx; z.gy = g.dy; return; }
+        const s = Math.max(1, Math.min(ZOOM_MAX, (z.s0 * d) / z.d0));
+        const f = s / z.s0;
+        const [x, y] = begrenzen(s, z.x0 * f + (g.dx - z.gx), z.y0 * f + (g.dy - z.gy));
+        setzen(s, x, y);
+        z.bewegt = true;
+      } else {
+        // Nach dem Zwei-Finger-Zoom bleibt ein Finger liegen: neu ansetzen.
+        if (z.d0) { z.d0 = 0; z.x0 = z.x - g.dx; z.y0 = z.y - g.dy; z.gx = 0; z.gy = 0; }
+        if (Math.abs(g.dx) > 6 || Math.abs(g.dy) > 6) z.bewegt = true;
+        if (z.s > 1) {
+          const [x, y] = begrenzen(z.s, z.x0 + g.dx, z.y0 + g.dy);
+          setzen(z.s, x, y);
+        }
+      }
+    },
+    onPanResponderRelease: (e, g) => {
+      if (!z.bewegt) {
+        const jetzt = Date.now();
+        if (jetzt - z.letzterTipp < 300) {
+          z.letzterTipp = 0;
+          if (z.s > 1.05) setzen(1, 0, 0, true);
+          else {
+            const s = ZOOM_DOPPEL;
+            const [x, y] = begrenzen(s, (masse.current.W / 2 - g.x0) * (s - 1), (masse.current.H / 2 - g.y0) * (s - 1));
+            setzen(s, x, y, true);
+          }
+          return;
+        }
+        z.letzterTipp = jetzt;
+      }
+      if (z.s < 1.05) setzen(1, 0, 0, true);
+    },
+  }), []);
+
+  return (
+    <View style={{ flex: 1, overflow: "hidden" }} {...pan.panHandlers}>
+      <Animated.View style={{ width: W, height: H, transform: [{ translateX: tx }, { translateY: ty }, { scale }] }}>
+        <GifBild source={{ uri }} style={{ width: "100%", height: "100%" }} contentFit="contain" />
+      </Animated.View>
+    </View>
   );
 }
 
