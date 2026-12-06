@@ -114,6 +114,13 @@
       einmal am Tag, mit 1–2 Tagen Verzug. „Quelle“ ist die Kennung im Play-Link (utm_source), z.&nbsp;B. facebook.</p>
     </div>
 
+    <div class="card hide" id="sprachenCard">
+      <h2>Sprachen (letzte 30 Tage)</h2>
+      <div id="sprachen"></div>
+      <p class="small" style="margin-top:10px">Gespräche = mindestens zwei Geräte haben geschrieben, nach Sprachkombination.
+      Allein = nur eine Person hat geschrieben, nach ihrer Sprache. Nur Summen, ohne eigene Chats.</p>
+    </div>
+
     <div class="card hide" id="geraeteCard">
       <h2>Geräte (Web-Chat und App)</h2>
       <div id="geraete"></div>
@@ -302,6 +309,25 @@ function zeichneQuellen(summe) {
   }).join("");
 }
 
+/* Sprachen der letzten 30 Tage: Gespraeche je Kombination, Allein je Sprache. */
+function zeichneSprachen(sp) {
+  if (!sp) { $("sprachenCard").classList.add("hide"); return; }
+  $("sprachenCard").classList.remove("hide");
+  let namen;
+  try { namen = new Intl.DisplayNames(["de"], { type: "language" }); } catch {}
+  const nm = (c) => { try { return (namen && c !== "?" && namen.of(c)) || c; } catch { return c; } };
+  const zeile = (titel, obj, trenner) => {
+    const e = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
+    const inhalt = e.length
+      ? e.map(([k, n]) => `<span class="small" style="margin-right:16px">${k.split("+").map(nm).join(trenner)}: <b style="color:var(--ink)">${nf.format(n)}</b></span>`).join("")
+      : '<span class="small">–</span>';
+    return `<div class="reihe" style="align-items:baseline"><div class="name" style="font-weight:500">${titel}</div><div style="flex:1">${inhalt}</div></div>`;
+  };
+  $("sprachen").innerHTML =
+    zeile(`Gespräche (${nf.format(sp.gespraeche || 0)})`, sp.paare, " ↔ ") +
+    zeile(`Allein (${nf.format(sp.allein || 0)})`, sp.alleinJe, "");
+}
+
 /* Geraeteart aus den "g:<art>:<stufe>"-Ereignissen: Verlieren wir
    Eingeladene auf dem iPhone? */
 function zeichneGeraete(summe) {
@@ -423,6 +449,7 @@ async function laden() {
     zeichneTrichter(d.trichter.summe);
     zeichneQuellen(d.trichter.summe);
     zeichneGeraete(d.trichter.summe);
+    zeichneSprachen(d.sprachen30);
     zeichneTage(d.trichter.proTag);
     $("stand").textContent = "Stand: " + new Date().toLocaleString("de-DE");
   } catch {

@@ -1236,10 +1236,23 @@ export async function personenGruppen(days = 7, ohne = []) {
     sprachen: [...g.sprachen].sort(), zuletzt: g.zuletzt,
   }));
   const gespraeche = liste.filter((g) => g.geraete >= 2).sort((a, b) => b.zuletzt - a.zuletzt);
+  /* Sprachen als reine Summen: Gespraeche je Sprachkombination
+     ("de+pt": 3) und Allein-Ausprobierer je Sprache. Keine Codes. */
+  const sprachPaare = {}, alleinSprachen = {};
+  for (const g of liste) {
+    if (g.geraete >= 2) {
+      const k = g.sprachen.length ? g.sprachen.join("+") : "?";
+      sprachPaare[k] = (sprachPaare[k] || 0) + 1;
+    } else {
+      for (const l of g.sprachen.length ? g.sprachen : ["?"]) alleinSprachen[l] = (alleinSprachen[l] || 0) + 1;
+    }
+  }
   return {
     gespraeche: gespraeche.length,
     allein: liste.filter((g) => g.geraete < 2).length,
     liste: gespraeche.slice(0, 30),
+    sprachPaare,
+    alleinSprachen,
   };
 }
 

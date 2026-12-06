@@ -1148,11 +1148,14 @@ app.get("/api/admin/daten", async (req, res) => {
       store.personenGruppen(7, ohne).catch(() => null),
       googleKosten().catch(() => null),
     ]);
+    /* Sprachen der letzten 30 Tage (nur Summen, ohne Liste). */
+    const g30 = await store.personenGruppen(30, ohne).catch(() => null);
     const kostenMonat = costOf(monat.total);
     const kostenDemo = costOf(demo);
     res.json({
       trichter,
       chats: { aktiv7, aktiv30, gruppen7: gespraeche7 },
+      sprachen30: g30 ? { gespraeche: g30.gespraeche, allein: g30.allein, paare: g30.sprachPaare, alleinJe: g30.alleinSprachen } : null,
       eigen: { ausgeblendet: !mitEigenen, chats: EIGEN.raeume.size, geraete: EIGEN.geraete.size },
       eigeneGeraete: await eigeneGeraeteListe().catch(() => []),
       google,
