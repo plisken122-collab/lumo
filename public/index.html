@@ -1157,6 +1157,7 @@ function applyLanguage(code) {
   $("inviteBtn").textContent = L.t("invite");
   $("leerEinladen").textContent = L.t("invite");
   $("leerZurueck").textContent = L.t("leerZurueck");
+  leerFuerEingeladene();
   $("t-alleinText").textContent = L.t("alleinText") + " " + L.t("bonusHinweis");
   $("alleinWa").textContent = L.t("alleinWa");
   $("alleinLink").textContent = L.t("alleinLink");
@@ -1672,11 +1673,30 @@ function add(m, live) {
   aktualisiereLeer();
 }
 
+/* Wer ueber einen Einladungslink in genau diesen Chat kam, ist richtig
+   hier - auch wenn der Einladende noch nichts geschrieben hat. Dann nicht
+   "einladen" und "du bist im falschen Chat, geh zurueck" zeigen (das
+   schickte Eingeladene wieder weg), sondern: schreib einfach los.
+   Nur vorhandene, schon uebersetzte Texte. */
+function leerFuerEingeladene() {
+  const L = window.LUMO_T;
+  const istEingeladen = !!eingeladen && me && me.room === eingeladen;
+  for (const id of ["leerEinladen", "leerDemo", "t-leerFalsch", "leerZurueck"]) {
+    const el = $(id);
+    if (el) el.classList.toggle("hide", istEingeladen);
+  }
+  if (!istEingeladen || !L) return;
+  const von = linkWert("v").replace(/[<>]/g, "");
+  $("t-leerTitel").textContent = von ? L.t("einlVon", { name: von }) : L.t("invitedTo");
+  $("t-leerText").textContent = L.t("howStep1") + " " + L.t("howStep2");
+}
+
 /* Der Hinweis im leeren Chat: sichtbar, solange keine Nachricht da ist. */
 function aktualisiereLeer() {
   const istLeer = msgs.size === 0;
   const leer = $("leer");
   if (leer) leer.classList.toggle("hide", !istLeer);
+  leerFuerEingeladene();
   /* Solange die Mitte einlaedt, waere der Einladen-Knopf oben doppelt. */
   $("inviteBtn").classList.toggle("hide", istLeer);
   /* Schon geschrieben, aber noch nie jemand anderes hier: Einladeleiste.

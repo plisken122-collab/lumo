@@ -886,6 +886,22 @@ function zaehleQuelle(tag, stufe) {
   store.zaehle(`q:${tag}:${stufe}`).catch(() => {});
 }
 
+/* Geraeteart fuer den Trichter: Verlieren wir Eingeladene auf dem iPhone?
+   Nur die grobe Art aus dem User-Agent - "ios" (Safari/Web-App auf iPhone
+   oder iPad), "android" (Browser auf Android), "app" (unsere Android-App,
+   deren Socket keinen Browser-UA schickt), "pc" (alles andere). Gezaehlt
+   als "g:<art>:<stufe>"; "schreibt" je Geraet und Tag hoechstens einmal. */
+function geraetArt(ua) {
+  ua = String(ua || "");
+  if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+  if (!/mozilla/i.test(ua)) return "app";
+  if (/android/i.test(ua)) return "android";
+  return "pc";
+}
+function zaehleGeraet(art, stufe) {
+  store.zaehle(`g:${art}:${stufe}`).catch(() => {});
+}
+
 /* Kurze Adressen zum Abtippen (TikTok/Instagram-Bio ist nicht klickbar):
    diralo.app/tt -> /?von=tiktok usw. So erscheint die Quelle im Admin. */
 const KURZ = { tt: "tiktok", tiktok: "tiktok", ig: "instagram", insta: "instagram", fb: "facebook", yt: "youtube" };
@@ -2826,6 +2842,7 @@ io.on("connection", (socket) => {
   /* Herkunft dieses Geraets (aus dem ?von-Cookie), um Eintritt/Demo/Nachricht
      der Quelle zuzuordnen. */
   const vonSock = istQuelle({ headers: { cookie: socket.handshake.headers.cookie || "" } });
+  const artSock = geraetArt(socket.handshake.headers["user-agent"]);
 
   socket.on("join", async ({ roomCode, name, lang, device, build, speech, geheim }) => {
     /* Zur Fehlersuche: Welche Fassung hat das Geraet geladen, und kann
@@ -2871,6 +2888,7 @@ io.on("connection", (socket) => {
     if (vorher !== room && !internSock && !EIGEN.geraete.has(String(device || "")) && !room.startsWith("demo-")) {
       zaehle("eingetreten");
       zaehleQuelle(vonSock, "eingetreten");
+      zaehleGeraet(artSock, "eingetreten");
     }
     if (vorher && vorher !== room) {
       socket.leave(vorher);
@@ -2946,7 +2964,11 @@ io.on("connection", (socket) => {
       socket.emit("tooFast");
       return;
     }
-    if (!internSock && !EIGEN.geraete.has(me.device)) { zaehle("nachricht"); zaehleQuelle(vonSock, "nachricht"); }
+    if (!internSock && !EIGEN.geraete.has(me.device)) {
+      zaehle("nachricht"); zaehleQuelle(vonSock, "nachricht");
+      zaehleGeraet(artSock, "nachricht");
+      if (einmalHeute("schreibt", me.device)) zaehleGeraet(artSock, "schreibt");
+    }
     const msg = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       room,

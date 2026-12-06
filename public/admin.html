@@ -114,6 +114,14 @@
       einmal am Tag, mit 1–2 Tagen Verzug. „Quelle“ ist die Kennung im Play-Link (utm_source), z.&nbsp;B. facebook.</p>
     </div>
 
+    <div class="card hide" id="geraeteCard">
+      <h2>Geräte (Web-Chat und App)</h2>
+      <div id="geraete"></div>
+      <p class="small" style="margin-top:10px"><b>iPhone</b> = Safari/Web-App auf iPhone oder iPad,
+      <b>Android-Browser</b> = Web-Chat auf Android, <b>App</b> = unsere Android-App, <b>Computer</b> = Rest.
+      „Schreiben“ zählt jedes Gerät höchstens einmal am Tag. Gezählt seit 07.12.2026.</p>
+    </div>
+
     <div class="card hide" id="quellenCard">
       <h2>Quellen (getaggte Links)</h2>
       <div id="quellen"></div>
@@ -294,6 +302,30 @@ function zeichneQuellen(summe) {
   }).join("");
 }
 
+/* Geraeteart aus den "g:<art>:<stufe>"-Ereignissen: Verlieren wir
+   Eingeladene auf dem iPhone? */
+function zeichneGeraete(summe) {
+  const g = {};
+  for (const [k, n] of Object.entries(summe || {})) {
+    if (k.slice(0, 2) !== "g:") continue;
+    const [, art, stufe] = k.split(":");
+    if (art && stufe) (g[art] ||= {})[stufe] = n;
+  }
+  const namen = { ios: "iPhone", android: "Android-Browser", app: "App", pc: "Computer" };
+  const arten = Object.keys(g).sort((a, b) => (g[b].eingetreten || 0) - (g[a].eingetreten || 0));
+  if (!arten.length) { $("geraeteCard").classList.add("hide"); return; }
+  $("geraeteCard").classList.remove("hide");
+  $("geraete").innerHTML = arten.map((art) => {
+    const s = g[art];
+    const stufen = [["Eingetreten", s.eingetreten], ["Schreiben (Geräte/Tag)", s.schreibt], ["Nachrichten", s.nachricht]];
+    return `<div class="reihe" style="align-items:baseline">` +
+      `<div class="name" style="font-weight:500">${namen[art] || art}</div>` +
+      `<div style="flex:1">` +
+      stufen.map(([n, v]) => `<span class="small" style="margin-right:16px">${n}: <b style="color:var(--ink)">${nf.format(v || 0)}</b></span>`).join("") +
+      `</div></div>`;
+  }).join("");
+}
+
 /* Schalter: eigene Chats und Geraete herausrechnen (Standard: an). */
 let ohneEigene = true;
 try { ohneEigene = localStorage.getItem("diralo-admin-alle") !== "1"; } catch {}
@@ -390,6 +422,7 @@ async function laden() {
 
     zeichneTrichter(d.trichter.summe);
     zeichneQuellen(d.trichter.summe);
+    zeichneGeraete(d.trichter.summe);
     zeichneTage(d.trichter.proTag);
     $("stand").textContent = "Stand: " + new Date().toLocaleString("de-DE");
   } catch {
