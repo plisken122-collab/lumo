@@ -101,7 +101,7 @@
   .feat-liste { display:flex; flex-direction:column; gap:8px; }
   .feat { display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
   .feat .fi { font-size:22px; line-height:1.2; }
-  .feat b { display:block; font-size:15px; font-weight:600; color:var(--ink); }
+  .feat b, .feat h2 { display:block; margin:0; font-size:15px; font-weight:600; line-height:1.3; color:var(--ink); }
   .feat span:not(.fi) { display:block; font-size:13.5px; line-height:1.35; color:var(--muted); margin-top:2px; }
   .web-titel { margin:24px 0 0; font-size:15px; font-weight:600; color:var(--ink); }
   .freebadge {
@@ -687,11 +687,12 @@
 
     <p class="feat-titel" data-t="featTitel"></p>
     <div class="feat-liste">
-      <div class="feat"><span class="fi">🎙️</span><div><b data-t="fDolm"></b><span data-t="fDolmT"></span></div></div>
-      <div class="feat"><span class="fi">📷</span><div><b data-t="fFoto"></b><span data-t="fFotoT"></span></div></div>
-      <div class="feat"><span class="fi">📝</span><div><b data-t="fText"></b><span data-t="fTextT"></span></div></div>
-      <div class="feat"><span class="fi">💬</span><div><b data-t="fChat"></b><span data-t="fChatT"></span></div></div>
-      <div class="feat"><span class="fi">📞</span><div><b data-t="fAnruf"></b><span data-t="fAnrufT"></span></div></div>
+      <div class="feat"><span class="fi">🎙️</span><div><h2 data-t="fDolmH"></h2><span data-t="fDolmT"></span></div></div>
+      <div class="feat"><span class="fi">📷</span><div><h2 data-t="fFotoH"></h2><span data-t="fFotoT"></span></div></div>
+      <div class="feat"><span class="fi">📝</span><div><h2 data-t="fTextH"></h2><span data-t="fTextT"></span></div></div>
+      <div class="feat"><span class="fi">💬</span><div><h2 data-t="fChatH"></h2><span data-t="fChatT"></span></div></div>
+      <div class="feat"><span class="fi">📞</span><div><h2 data-t="fAnrufH"></h2><span data-t="fAnrufT"></span></div></div>
+      <div class="feat"><span class="fi">👨‍👩‍👧</span><div><h2 data-t="fPaarH"></h2><span data-t="fPaarT"></span></div></div>
     </div>
 
     <p class="web-titel" data-t="webTitel"></p>

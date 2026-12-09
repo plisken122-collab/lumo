@@ -991,6 +991,17 @@ const SEITEN = {
 };
 const SEITE_BASIS = "https://diralo.app";
 let indexVorlage = null;
+/* Die Oberflaechentexte (public/i18n.js) auch auf dem Server lesen, damit
+   die Startseite Ueberschriften schon im HTML hat. */
+let seitenTexte = null;
+function seitenText(code, key) {
+  if (!seitenTexte) {
+    const w = {};
+    new Function("window", readFileSync(join(__dirname, "public", "i18n.js"), "utf8"))(w);
+    seitenTexte = w.LUMO_T;
+  }
+  return seitenTexte.inSprache(code, key);
+}
 const seitenCache = new Map();
 function startseite(k) {
   if (seitenCache.has(k)) return seitenCache.get(k);
@@ -1017,6 +1028,12 @@ function startseite(k) {
     .replace("</head>", alternativen + "\n" +
       `<script type="application/ld+json">${JSON.stringify(app).replace(/</g, "\\u003c")}</script>\n` +
       (s.app ? `<script>window.SEITEN_SPRACHE = ${JSON.stringify(s.app)};</script>\n` : "") + "</head>");
+  /* Ueberschriften und Funktionstexte gleich in der Sprache der Seite ins
+     HTML schreiben: Google sieht sie, ohne erst JavaScript auszufuehren.
+     Der Browser setzt sie danach wie gewohnt (A/B-Titel inklusive). */
+  const text = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  h = h.replace(/(<(h1|h2|p|span)\b[^>]*\bdata-t="(hero(?:Titel|Text)|featTitel|webTitel|f(?:Dolm|Foto|Text|Chat|Anruf|Paar)[HT])"[^>]*>)(<\/\2>)/g,
+    (_m, auf, _tag, key, zu) => auf + text(seitenText(s.app || "en", key)) + zu);
   seitenCache.set(k, h);
   return h;
 }
