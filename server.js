@@ -988,6 +988,18 @@ const SEITEN = {
   de: { html: "de", app: "de", pfad: "/de/",
     titel: "Diralo – Kostenloser Dolmetscher, Foto- und Chat-Übersetzer",
     text: "Sprich mit jedem in deiner Sprache: Live-Dolmetscher für Gespräche, Fotos und Texte übersetzen und Chat mit automatischer Übersetzung. Kostenlose Android-App und im Browser." },
+  "pt-br": { html: "pt-BR", app: "pt-BR", pfad: "/pt-br/",
+    titel: "Diralo – Intérprete, Tradutor de Fotos e Chat Grátis",
+    text: "Converse com qualquer pessoa no seu idioma: intérprete ao vivo, tradução de fotos e textos, chat e chamadas de vídeo com tradução automática. App Android grátis e na web." },
+  el: { html: "el", app: "el", pfad: "/el/",
+    titel: "Diralo – Δωρεάν διερμηνέας, μεταφραστής φωτογραφιών και chat",
+    text: "Μίλα με όποιον θέλεις στη γλώσσα σου: ζωντανός διερμηνέας, μετάφραση φωτογραφιών και κειμένων, chat και βιντεοκλήσεις με αυτόματη μετάφραση. Δωρεάν εφαρμογή Android και στον browser." },
+  fr: { html: "fr", app: "fr", pfad: "/fr/",
+    titel: "Diralo – Interprète, traducteur de photos et chat gratuit",
+    text: "Parlez avec n'importe qui dans votre langue : interprète en direct, traduction de photos et de textes, chat et appels vidéo avec traduction automatique. Application Android gratuite et sur le web." },
+  it: { html: "it", app: "it", pfad: "/it/",
+    titel: "Diralo – Interprete, traduttore di foto e chat gratis",
+    text: "Parla con chiunque nella tua lingua: interprete dal vivo, traduzione di foto e testi, chat e videochiamate con traduzione automatica. App Android gratuita e sul web." },
 };
 const SEITE_BASIS = "https://diralo.app";
 let indexVorlage = null;
@@ -1010,7 +1022,7 @@ function startseite(k) {
   const url = SEITE_BASIS + s.pfad;
   const attr = (x) => String(x).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const alternativen = Object.values(SEITEN).map((x) =>
-    `<link rel="alternate" hreflang="${x.html === "en" ? "en" : x.html.slice(0, 2)}" href="${SEITE_BASIS}${x.pfad}">`).join("\n") +
+    `<link rel="alternate" hreflang="${x.html === "pt-BR" ? "pt-BR" : x.html.slice(0, 2)}" href="${SEITE_BASIS}${x.pfad}">`).join("\n") +
     `\n<link rel="alternate" hreflang="x-default" href="${SEITE_BASIS}/">`;
   const app = {
     "@context": "https://schema.org", "@type": "SoftwareApplication",
@@ -1037,7 +1049,7 @@ function startseite(k) {
   seitenCache.set(k, h);
   return h;
 }
-app.get(/^\/(pt|es|de)\/?$/, (req, res) => {
+app.get(/^\/(pt-br|pt|es|de|el|fr|it)\/?$/, (req, res) => {
   if (!req.path.endsWith("/")) return res.redirect(301, req.path + "/");
   if (!istIntern(req)) zaehle("besuch");
   res.type("html").send(startseite(req.params[0]));
