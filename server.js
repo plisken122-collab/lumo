@@ -58,6 +58,10 @@ app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Referrer-Policy", "no-referrer");
+  /* Nur die Geraete-Zugriffe, die Diralo wirklich braucht (Diktat, Foto,
+     Standort teilen) - und nur fuer die eigene Seite. Alles andere aus. */
+  res.setHeader("Permissions-Policy",
+    "camera=(self), microphone=(self), geolocation=(self), usb=(), serial=(), bluetooth=(), midi=(), payment=(), magnetometer=(), gyroscope=(), accelerometer=()");
   /* HTTPS erzwingen: Hat der Browser die Seite einmal ueber HTTPS gesehen,
      geht er ein Jahr lang nie wieder ueber HTTP hin - das verhindert ein
      Herunterstufen der Verbindung. Nur ueber HTTPS senden (hinter dem
