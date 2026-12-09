@@ -3597,9 +3597,11 @@ async function geheimLaden() {
 }
 
 /* Bewertung im Play Store - ueber Googles eigenes Fenster (In-App Review).
-   Gefragt wird nur, wer Diralo wirklich benutzt: 20 Punkte (je Nachricht
+   Gefragt wird nur, wer Diralo wirklich benutzt: 8 Punkte (je Nachricht
    von anderen 1, je gelungene Dolmetscher-, Foto- oder Text-Uebersetzung 4),
-   die App seit einem Tag, und hoechstens alle 90 Tage.
+   die App seit mindestens 10 Minuten, und hoechstens alle 60 Tage.
+   (Frueher 20 Punkte und ein Tag Wartezeit - die meisten probieren Diralo
+   aber nur am ersten Tag aus und wurden so nie gefragt.)
    Ob das Fenster dann erscheint, entscheidet Google selbst (es hat eigene
    Grenzen); nie mit Belohnung, nie nur an Zufriedene - so will es Google. */
 async function vielleichtBewerten(gewicht = 1) {
@@ -3608,7 +3610,7 @@ async function vielleichtBewerten(gewicht = 1) {
     d.n = (d.n || 0) + gewicht;
     d.erst = d.erst || Date.now();
     const tag = 24 * 60 * 60 * 1000;
-    let fragen = d.n >= 20 && Date.now() - d.erst >= 1 * tag && (!d.zuletzt || Date.now() - d.zuletzt >= 90 * tag);
+    let fragen = d.n >= 8 && Date.now() - d.erst >= 10 * 60 * 1000 && (!d.zuletzt || Date.now() - d.zuletzt >= 60 * tag);
     if (fragen && !(await StoreReview.hasAction())) fragen = false;
     if (fragen) d.zuletzt = Date.now();
     await AsyncStorage.setItem("diralo_bewertung", JSON.stringify(d));
