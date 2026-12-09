@@ -12,7 +12,7 @@
     },
     "android": {
       "package": "app.diralo.twa",
-      "versionCode": 28,
+      "versionCode": 29,
       "blockedPermissions": [
         "android.permission.ACCESS_FINE_LOCATION"
       ],
@@ -107,6 +107,7 @@
       ],
       "expo-image",
       "./plugins/hochformat-optional",
+      "./plugins/app-name-sprachen",
       "expo-video"
     ],
     "scheme": "diralo"

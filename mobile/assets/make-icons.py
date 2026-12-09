@@ -7,6 +7,12 @@ HIER = Path(__file__).parent
 MARKE = Image.open(HIER.parent.parent / "brand" / "export" / "diralo-marke.png").convert("RGBA")
 # Leerraum um die Blase abschneiden
 MARKE = MARKE.crop(MARKE.getbbox())
+# v29: "A" und "文" in die Blasen, damit man auf dem Handy sofort sieht:
+# das ist ein Uebersetzer (Play: nur ~1 von 4 Installationen wird geoeffnet).
+from PIL import ImageDraw, ImageFont
+_d = ImageDraw.Draw(MARKE)
+_d.text((225, 290), "A", font=ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 330), fill=(255, 255, 255, 255), anchor="mm")
+_d.text((610, 285), "文", font=ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 250), fill=(255, 255, 255, 255), anchor="mm")
 
 
 def mitte(groesse, anteil, grund):
@@ -30,7 +36,12 @@ Image.new("RGB", (1024, 1024), (255, 255, 255)).save(HIER / "android-icon-backgr
 # Einfarbig (Themen-Symbole, Benachrichtigungen): weisse Silhouette
 mono = mitte(1024, 0.50, LEER)
 weiss = Image.new("RGBA", mono.size, WEISS)
-weiss.putalpha(mono.getchannel("A"))
+# Weisse Zeichen als Loecher, sonst verschwinden sie in der Silhouette
+alpha = mono.getchannel("A").copy()
+for (x, y), (r, g, b, a) in zip(((x, y) for y in range(mono.height) for x in range(mono.width)), mono.getdata()):
+    if a and r > 200 and g > 200 and b > 200:
+        alpha.putpixel((x, y), 0)
+weiss.putalpha(alpha)
 weiss.save(HIER / "android-icon-monochrome.png")
 # Startbildschirm und Web-Favicon
 mitte(1024, 0.55, LEER).save(HIER / "splash-icon.png")
