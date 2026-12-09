@@ -159,13 +159,13 @@ const OPEN_PATHS = new Set(["/gate.html", "/api/gate", "/health", "/favicon.svg"
   /* Die Preise muss sehen koennen, wer noch gar nicht drin ist - sonst
      kauft niemand die Katze im Sack. Der Webhook von Stripe bringt kein
      Cookie mit und muss ebenfalls vorbei. */
-  "/preise.html", "/preise", "/api/stripe", "/api/plan", "/api/kasse", "/api/kasse-zurueck", "/api/verwalten",
+  "/preise.html", "/preise", "/presse.html", "/presse", "/api/stripe", "/api/plan", "/api/kasse", "/api/kasse-zurueck", "/api/verwalten",
   "/api/raeume", "/api/raum-dazu", "/api/raum-weg",
   /* Kaeufe aus der Android-App, und die Datei, an der Android erkennt,
      dass App und Seite zusammengehoeren. Beide fragt kein Browser mit
      Cookie ab. */
   "/api/play-kauf", "/.well-known/assetlinks.json"]);
-const isOpen = (p) => OPEN_PATHS.has(p) || p.startsWith("/brand/") || p.startsWith("/icons/");
+const isOpen = (p) => OPEN_PATHS.has(p) || p.startsWith("/brand/") || p.startsWith("/icons/") || p.startsWith("/presse/");
 
 app.post("/api/gate", (req, res) => {
   if (!gateOn) return res.json({ ok: true });
@@ -216,6 +216,8 @@ app.get("/widerruf", (_req, res) =>
   res.sendFile(join(__dirname, "public", "widerruf.html")));
 app.get("/preise", (_req, res) =>
   res.sendFile(join(__dirname, "public", "preise.html")));
+app.get("/presse", (_req, res) =>
+  res.sendFile(join(__dirname, "public", "presse.html")));
 
 /* --------------------------------------------------------------------
    Bezahlung
