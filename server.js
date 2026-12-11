@@ -49,7 +49,7 @@ app.use((req, res, next) => {
     "script-src 'self' 'unsafe-inline'",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src https://fonts.gstatic.com",
-    "img-src 'self' data: blob: https://*.klipy.com https://media.tenor.com https://*.giphy.com https://startupfa.me",
+    "img-src 'self' data: blob: https://*.klipy.com https://media.tenor.com https://*.giphy.com https://startupfa.me https://cdn.openhunts.com",
     "media-src 'self'",
     "connect-src 'self'",
     "frame-ancestors 'none'",
