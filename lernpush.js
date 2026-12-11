@@ -47,7 +47,7 @@ const TITEL = {
   de: "🎓 Dein Satz für heute", en: "🎓 Your sentence for today", pt: "🎓 A sua frase de hoje",
   es: "🎓 Tu frase de hoy", fr: "🎓 Ta phrase du jour", it: "🎓 La tua frase di oggi", nl: "🎓 Jouw zin van vandaag",
   pl: "🎓 Twoje zdanie na dziś", ru: "🎓 Фраза дня", uk: "🎓 Фраза дня", tr: "🎓 Bugünün cümlesi",
-  ar: "🎓 جملة اليوم", ja: "🎓 今日のひとこと", hi: "🎓 आज का वाक्य", ur: "🎓 آج کا جملہ", bn: "🎓 আজকের বাক্য",
+  ar: "🎓 جملة اليوم", ja: "🎓 今日のひとこと", hi: "🎓 आज का वाक्य", ur: "🎓 آج کا جملہ", fa: "🎓 جملهٔ امروز", bn: "🎓 আজকের বাক্য",
   pa: "🎓 ਅੱਜ ਦਾ ਵਾਕ", ne: "🎓 आजको वाक्य", sv: "🎓 Dagens mening",
 };
 
