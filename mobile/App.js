@@ -68,11 +68,14 @@ const sprachName = (code) => SPRACHEN.find((x) => x.code === code)?.label || cod
 
 /* Einladung wie in der Web-App: Link mit dem Code hinter #c=. */
 const WEB_URL = "https://diralo.app";
+/* Ab v30: diralo.app/e?l=..&v=..#c=CODE - Sprache und Name vor dem #, damit
+   die Link-Vorschau im Messenger persoenlich ist (Server: einladung.js).
+   Der Code bleibt hinter dem # und geht nie an den Server. */
 const einladungsLink = (code, ziel = "", von = "") => {
-  let l = `${WEB_URL}/#c=${encodeURIComponent(code)}`;
-  if (ziel) l += `&l=${encodeURIComponent(ziel)}`;
-  if (ziel && von && von !== "Gast") l += `&v=${encodeURIComponent(von.slice(0, 30))}`;
-  return l;
+  const q = [];
+  if (ziel) q.push(`l=${encodeURIComponent(ziel)}`);
+  if (ziel && von && von !== "Gast") q.push(`v=${encodeURIComponent(von.slice(0, 30))}`);
+  return `${WEB_URL}/e${q.length ? "?" + q.join("&") : ""}#c=${encodeURIComponent(code)}`;
 };
 /* Einladungstext in der Sprache der EINGELADENEN Person (wie die Web-App,
    public/i18n.js inviteText) - plus Englisch, falls sie kein Englisch ist. */
@@ -3795,8 +3798,16 @@ function Haupt() {
      der Code auf der Startseite schon im Feld. */
   const [linkCode, setLinkCode] = useState(null);
   useEffect(() => {
-    Linking.getInitialURL().then((u) => { const c = codeAusLink(u); if (c) setLinkCode(c); }).catch(() => {});
-    const sub = Linking.addEventListener("url", ({ url }) => { const c = codeAusLink(url); if (c) setLinkCode(c); });
+    /* Zaehlt wie "Ueber Link" in der Web-App, nur getrennt (Admin: "Über Link (App)"). */
+    const ueberLink = (c) => {
+      setLinkCode(c);
+      fetch(`${SERVER_URL}/api/zaehl`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ereignis: "ueber_link_app" }),
+      }).catch(() => {});
+    };
+    Linking.getInitialURL().then((u) => { const c = codeAusLink(u); if (c) ueberLink(c); }).catch(() => {});
+    const sub = Linking.addEventListener("url", ({ url }) => { const c = codeAusLink(url); if (c) ueberLink(c); });
     return () => sub.remove();
   }, []);
 
@@ -5721,7 +5732,17 @@ function Chat({ raum, name, lang, device, unten, oben = 0, entwurf = "", onEntwu
     }).catch(() => {});
     Share.share({
       message: `${einlTextFuer(ziel)}\n${einladungsLink(raum, ziel, name)}`,
-    }).then(() => messenNachholen(1500)).catch(() => {});
+    }).then((r) => {
+      /* Android meldet fast immer "geteilt" - die Vorschau-Zaehlung des
+         Servers (einl_vorschau) ist das ehrlichere Signal. */
+      if (r && r.action === Share.sharedAction) {
+        fetch(`${SERVER_URL}/api/zaehl`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ereignis: "einl_geteilt" }),
+        }).catch(() => {});
+      }
+      messenNachholen(1500);
+    }).catch(() => {});
   };
   const einlListe = [...new Set([einlZuletzt, ...EINL_SCHNELL].filter(Boolean))].filter((c) => c !== lang && SPRACHEN.some((x) => x.code === c));
 

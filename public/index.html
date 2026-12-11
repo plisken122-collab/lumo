@@ -3361,11 +3361,15 @@ function neuerCode() {
   return [...feld].map((n) => zeichen[n % zeichen.length]).join("");
 }
 
+/* diralo.app/e?l=el&v=Carsten#c=CODE - Sprache und Name stehen vor dem #,
+   damit die Link-Vorschau im Messenger persoenlich ist (siehe einladung.js).
+   Der Chat-Code bleibt hinter dem # und geht nie an den Server. */
 function einladungsLink(code, ziel) {
-  let l = location.origin + "/#c=" + encodeURIComponent(code);
-  if (ziel) l += "&l=" + encodeURIComponent(ziel);
-  if (ziel && me && me.name && me.name !== "Gast") l += "&v=" + encodeURIComponent(me.name.slice(0, 30));
-  return l;
+  const q = new URLSearchParams();
+  if (ziel) q.set("l", ziel);
+  if (ziel && me && me.name && me.name !== "Gast") q.set("v", me.name.slice(0, 30));
+  const s = q.toString();
+  return location.origin + "/e" + (s ? "?" + s : "") + "#c=" + encodeURIComponent(code);
 }
 
 /* Einladungstext in der Sprache der anderen Person (plus Englisch, falls
@@ -3451,7 +3455,7 @@ function einladenWhatsApp() {
   frageZielSprache((ziel) => {
     melde("einladung");
     const text = einladungsTextFuer(ziel) + "\n" + einladungsLink(me.room, ziel);
-    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    if (window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank")) melde("einl_geteilt");
   });
 }
 
@@ -3478,13 +3482,16 @@ async function einladenTeilen(ziel) {
      Eingeladenen sitzen. */
   const text = einladungsTextFuer(ziel || "pt-PT");
   melde("einladung");
+  let abgebrochen = false;
   if (navigator.share) {
-    try { await navigator.share({ text: text + " " + link }); return; } catch { /* abgebrochen */ }
+    try { await navigator.share({ text: text + " " + link }); melde("einl_geteilt"); return; }
+    catch { abgebrochen = true; /* abgebrochen */ }
   }
   try {
     /* Text UND Link kopieren, nicht nur den nackten Link - der Empfaenger
        bekommt so gleich den Kontext dazu, in beiden Sprachen. */
     await navigator.clipboard.writeText(text + "\n" + link);
+    if (!abgebrochen) melde("einl_geteilt");
     showErr(T("inviteCopied"));   /* dieselbe Leiste, nur als Bestaetigung */
   } catch {
     /* Letzte Rettung: zum Abschreiben anzeigen. */

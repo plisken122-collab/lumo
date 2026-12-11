@@ -205,8 +205,11 @@ function zeichneTrichter(summe) {
     ["Besuche", "besuch"],
     ["Chat betreten", "eingetreten"],
     ["Nachricht", "nachricht"],
-    ["Eingeladen", "einladung"],
-    ["Über Link", "ueber_link"],
+    ["Einladen gedrückt", "einladung"],
+    ["Einladung geteilt", "einl_geteilt"],
+    ["Link verschickt (Vorschau)", "einl_vorschau"],
+    ["Über Link (Browser)", "ueber_link"],
+    ["Über Link (App, ab v30)", "ueber_link_app"],
   ];
   const max = Math.max(1, ...reihen.map(([, k]) => summe[k] || 0));
   let html = "";

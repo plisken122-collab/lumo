@@ -16,6 +16,7 @@ import * as anruf from "./anruf.js";
 import * as gruppe from "./gruppe.js";
 import * as lernpush from "./lernpush.js";
 import * as mitschrift from "./mitschrift.js";
+import { einladungsRoute } from "./einladung.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -799,6 +800,8 @@ const SCHRITTE = ["a_start", "a_ohne_name", "a_name", "a_name_frage", "a_chat", 
   "a_willk", "a_willk_einl", "a_willk_dolm", "a_willk_spaeter", "a_willk_allein", "a_willk_foto",
   "a_kurz", "a_mittel", "a_lang"];
 const ZAEHLBAR = new Set(["besuch", "eingetreten", "nachricht", "einladung", "ueber_link", "uebersetzt",
+  /* Einladungs-Trichter: wirklich geteilt / Vorschau geholt / Link in der App geoeffnet */
+  "einl_geteilt", "einl_vorschau", "ueber_link_app",
   "app_start", "dolmetsch", "foto", "text", "pdf", "hilfe_person", ...SCHRITTE,
   /* Gratis-Grenze erreicht (Kaufangebot erscheint): je Art jedes Mal,
      dazu einmal pro Tag die Person. */
@@ -1058,12 +1061,16 @@ app.get(/^\/(pt-br|pt|es|de|el|fr|it)\/?$/, (req, res) => {
 });
 app.get(/^\/en\/?$/, (_req, res) => res.redirect(301, "/"));
 
+/* Einladungslink mit persoenlicher Vorschau (diralo.app/e?l=..&v=..#c=..). */
+einladungsRoute(app, { zaehle, istIntern, take });
+
 /* Zwei Dinge weiss nur der Browser: ob jemand ueber einen Einladungslink
    kam und ob er auf Einladen gedrueckt hat. */
+const BROWSER_EREIGNISSE = new Set(["einladung", "einl_geteilt", "ueber_link", "ueber_link_app"]);
 app.post("/api/zaehl", (req, res) => {
   if (!take(`zaehl:${req.ip}`, 60, 60 * 1000)) return res.status(429).end();
   const e = String(req.body?.ereignis || "");
-  if (!istIntern(req) && (e === "einladung" || e === "ueber_link" || /^ab:[ab]:(besuch|play|chat|demo)$/.test(e))) zaehle(e);
+  if (!istIntern(req) && (BROWSER_EREIGNISSE.has(e) || /^ab:[ab]:(besuch|play|chat|demo)$/.test(e))) zaehle(e);
   res.status(204).end();
 });
 

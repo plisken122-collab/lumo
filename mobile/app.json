@@ -32,6 +32,11 @@
               "scheme": "https",
               "host": "diralo.app",
               "path": "/"
+            },
+            {
+              "scheme": "https",
+              "host": "diralo.app",
+              "path": "/e"
             }
           ],
           "category": [
