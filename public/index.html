@@ -779,7 +779,7 @@
         <span>Google Play</span>
       </a>
       <footer>
-      <p class="fuss"><a href="/impressum" id="f-impressum">Impressum</a> &middot; <a href="/datenschutz" id="f-daten">Datenschutz</a> &middot; <a href="/agb" id="f-agb">AGB</a> &middot; <a href="/widerruf" id="f-widerruf">Widerruf</a> &middot; <a href="/preise" id="f-preise">Preise</a></p>
+      <p class="fuss"><a href="/impressum" id="f-impressum">Impressum</a> &middot; <a href="/datenschutz" id="f-daten">Datenschutz</a> &middot; <a href="/agb" id="f-agb">AGB</a> &middot; <a href="/widerruf" id="f-widerruf">Widerruf</a> &middot; <a href="/preise" id="f-preise">Preise</a> &middot; <a href="/presse" id="f-presse">Presse</a></p>
       <!-- Pflicht-Ruecklink fuer den kostenlosen Eintrag auf fazier.com -->
       <p class="fuss" style="margin-top:6px"><a href="https://fazier.com" target="_blank" rel="noopener"><img src="/brand/fazier-badge.svg" width="103" height="44" alt="Launched on Fazier" loading="lazy"></a></p>
       </footer>
@@ -1170,7 +1170,7 @@ function applyLanguage(code) {
   /* Die Fusszeilen-Links: Beschriftung folgt der App-Sprache. Der Link
      selbst bleibt, die Zielseite waehlt ihre Fassung dann selbst. */
   for (const [id, key] of [["f-impressum","fImpressum"],["f-daten","fDaten"],
-                           ["f-agb","fAGB"],["f-widerruf","fWiderruf"],["f-preise","fPreise"]]) {
+                           ["f-agb","fAGB"],["f-widerruf","fWiderruf"],["f-preise","fPreise"],["f-presse","fPresse"]]) {
     const el = $(id); if (el) el.textContent = L.t(key);
   }
   /* Die Chatliste traegt uebersetzte Ueberschriften - sie muss also mit
