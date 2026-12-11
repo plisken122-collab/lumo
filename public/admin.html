@@ -436,9 +436,13 @@ async function laden() {
       kachel(nf.format(d.abos.plus + d.abos.familie), "Zahlende Abos",
              d.abos.plus + "× Plus · " + d.abos.familie + "× Familie" + (d.abos.bonus ? " · " + d.abos.bonus + "× Einlade-Bonus" : "")) +
       kachel(d.umsatzMonatEur.toFixed(2) + " €", "Umsatz / Monat", "wiederkehrend", true) +
-      kachel(nf.format(d.uebersetzungen.monat), "Übersetzungen", "diesen Monat") +
+      (d.uebersetzungenEigen
+        ? kachel(nf.format(d.uebersetzungen.monat - d.uebersetzungenEigen.monat), "Übersetzungen (Nutzer)",
+            "30 Tage, ohne eure Chats · mit euch " + nf.format(d.uebersetzungen.monat))
+        : kachel(nf.format(d.uebersetzungen.monat), "Übersetzungen", "30 Tage")) +
       kachel("$" + (d.kostenMonatUsd + (d.google ? d.google.usd : 0)).toFixed(2), "Kosten / Monat",
         "KI-Übersetzung $" + d.kostenMonatUsd.toFixed(2) + (d.google ? " · Google $" + d.google.usd.toFixed(2) : "") +
+        (d.uebersetzungenEigen ? " · davon eure Chats $" + d.uebersetzungenEigen.kostenUsd.toFixed(2) : "") +
         " · davon Demo $" + demo.kostenUsd.toFixed(2), true) +
       (d.google ? kachel("$" + d.google.usd.toFixed(2), "Google (geschätzt)",
         nf.format(d.google.sttMinuten) + " Min. Untertitel · " + nf.format(d.google.ttsZeichen) + " Zeichen Vorlesen · " +

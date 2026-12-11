@@ -666,6 +666,27 @@ export async function getUsage(days = 30) {
   };
 }
 
+/* Verbrauch bestimmter Raeume (z. B. der eigenen Chats des Betreibers),
+   damit der Admin die Zahlen echter Nutzer getrennt sehen kann. */
+export async function getUsageRaeume(days = 30, rooms = []) {
+  const leer = { count: 0, inTokens: 0, outTokens: 0 };
+  if (!rooms.length) return leer;
+  const since = Date.now() - days * 24 * 60 * 60 * 1000;
+  if (!usingDatabase) {
+    const set = new Set(rooms);
+    return mem.usage
+      .filter((r) => r.at >= since && set.has(r.room))
+      .reduce((a, r) => ({ count: a.count + 1, inTokens: a.inTokens + r.in_tokens, outTokens: a.outTokens + r.out_tokens }), leer);
+  }
+  const { rows } = await pool.query(
+    `SELECT COUNT(*)::int AS count,
+            COALESCE(SUM(in_tokens),0)::bigint AS in_tokens,
+            COALESCE(SUM(out_tokens),0)::bigint AS out_tokens
+       FROM usage_log WHERE room = ANY($1) AND at >= $2`, [rooms, since]);
+  const r = rows[0];
+  return { count: r.count, inTokens: Number(r.in_tokens), outTokens: Number(r.out_tokens) };
+}
+
 /* Nur der Verbrauch des Probe-Chats (Raum-Kuerzel "__demo__") - damit der
    Admin die Demo-Kosten von den echten Uebersetzungen trennen kann. */
 export async function getDemoUsage(days = 30) {

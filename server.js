@@ -1187,7 +1187,12 @@ app.get("/api/admin/daten", async (req, res) => {
     const g30 = await store.personenGruppen(30, ohne).catch(() => null);
     const kostenMonat = costOf(monat.total);
     const kostenDemo = costOf(demo);
+    /* Verbrauch der eigenen Chats (Betreiber + Familie), getrennt ausgewiesen. */
+    const eigenVerbrauch = await store.getUsageRaeume(30, [...EIGEN.raeume]).catch(() => null);
     res.json({
+      uebersetzungenEigen: eigenVerbrauch
+        ? { monat: eigenVerbrauch.count, kostenUsd: Number(costOf(eigenVerbrauch).toFixed(2)) }
+        : null,
       trichter,
       chats: { aktiv7, aktiv30, gruppen7: gespraeche7 },
       sprachen30: g30 ? { gespraeche: g30.gespraeche, allein: g30.allein, paare: g30.sprachPaare, alleinJe: g30.alleinSprachen } : null,
